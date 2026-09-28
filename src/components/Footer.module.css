@@ -1,0 +1,70 @@
+.footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 32px 0 40px 0;
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.copy {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.footerLink {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footerLink:hover {
+  color: var(--text-primary);
+}
+
+.topBtn {
+  background: transparent;
+  border: none;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.15s ease;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.topBtn:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .footer {
+    padding: 28px 0 88px 0; /* extra bottom padding so sticky AI bubble doesn't occlude footer content */
+  }
+
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .footerActions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
