@@ -57,7 +57,7 @@ export const PORTFOLIO = {
       title: "Quizly AI",
       summary: "AI-powered quiz generator mobile application creating tailored tests from PDF and PPT documents.",
       details: "Extracts document content, analyzes key concepts using LLMs, and dynamically structures multiple-choice and short-answer tests for students and educators.",
-      image: "/images/project-quizly.jpg",
+      image: "/images/project-quizly.png",
       tags: ["React Native", "Node.js", "AI / LLM", "MongoDB", "Express"],
       websiteUrl: "",
       githubUrl: "https://github.com/andi-gech"
