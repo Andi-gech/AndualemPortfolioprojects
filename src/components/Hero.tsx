@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-
+import Image from 'next/image';
 import styles from './Hero.module.css';
 import { PORTFOLIO } from '@/data/portfolioData';
 
@@ -11,7 +11,14 @@ export default function Hero() {
       <div className="container">
         <div className={styles.introHeader}>
           <div className={styles.avatarWrap}>
-            <span className={styles.avatarInitials} aria-label={PORTFOLIO.profile.name}>AG</span>
+            <Image
+              src="/images/avatars.jpg"
+              alt={PORTFOLIO.profile.name}
+              width={96}
+              height={96}
+              className={styles.avatarImg}
+              priority
+            />
           </div>
           <div>
             <h1 className={styles.name}>{PORTFOLIO.profile.name}</h1>
