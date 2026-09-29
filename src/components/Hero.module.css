@@ -13,17 +13,26 @@
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  overflow: hidden;
   border: 1px solid var(--border);
   background: var(--surface);
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
 }
 
-.avatarImg {
-  object-fit: cover;
-  width: 100%;
-  height: 100%;
-  filter: grayscale(100%) contrast(110%);
+.avatarInitials {
+  font-family: var(--font-mono), 'Fira Code', monospace;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #e2e8f0 0%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  user-select: none;
+  text-shadow: none;
 }
 
 .name {
