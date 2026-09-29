@@ -21,29 +21,94 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://andualem.dev"),
-  title: "Andualem | Full-Stack Software Engineer & Distributed Systems Architect",
-  description: "Portfolio of Andualem: Senior Full-Stack Engineer specializing in high-throughput cloud platforms, Next.js, Node.js, distributed microservices, and modern web applications.",
-  keywords: ["Andualem", "Full-Stack Engineer", "Software Architect", "Next.js Portfolio", "React", "TypeScript", "Node.js", "Distributed Systems", "Cloud Engineer"],
-  authors: [{ name: "Andualem" }],
+
+  // ── Core SEO ──────────────────────────────────────────────────────────────
+  title: "Andualem Getachew | Full-Stack Developer & Software Engineer",
+  description:
+    "Portfolio of Andualem Getachew — Full-Stack Developer specializing in React, React Native, Node.js, MongoDB, and scalable web & mobile applications built in Ethiopia.",
+  keywords: [
+    "Andualem Getachew",
+    "Full-Stack Developer",
+    "Software Engineer",
+    "React Developer",
+    "React Native",
+    "Node.js",
+    "Next.js Portfolio",
+    "TypeScript",
+    "MongoDB",
+    "Ethiopia Developer",
+    "Mobile App Developer",
+  ],
+  authors: [{ name: "Andualem Getachew", url: "https://andualem.dev" }],
+  creator: "Andualem Getachew",
+  publisher: "Andualem Getachew",
+  category: "Technology",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: "https://andualem.dev",
+  },
+
+  // ── Open Graph — Facebook · LinkedIn · WhatsApp · Discord ─────────────────
   openGraph: {
-    title: "Andualem | Full-Stack Software Engineer",
-    description: "Building resilient distributed systems, real-time architectures, and high-performance modern web experiences.",
+    type: "website",
     url: "https://andualem.dev",
-    siteName: "Andualem Portfolio",
+    siteName: "Andualem Getachew — Portfolio",
+    locale: "en_US",
+    title: "Andualem Getachew | Full-Stack Developer",
+    description:
+      "Full-Stack Developer crafting scalable web & mobile apps with React, React Native, Node.js, and MongoDB. Based in Ethiopia.",
     images: [
       {
-        url: "/images/avatar.jpg",
-        width: 800,
-        height: 800,
-        alt: "Andualem - Full-Stack Software Engineer"
-      }
+        url: "/images/avatars.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Andualem Getachew — Full-Stack Developer",
+        type: "image/jpeg",
+      },
     ],
-    locale: "en_US",
-    type: "website",
   },
+
+  // ── Twitter / X Card ──────────────────────────────────────────────────────
+  twitter: {
+    card: "summary_large_image",
+    site: "@andualem_dev",
+    creator: "@andualem_dev",
+    title: "Andualem Getachew | Full-Stack Developer",
+    description:
+      "Full-Stack Developer crafting scalable web & mobile apps with React, React Native, Node.js, and MongoDB.",
+    images: [
+      {
+        url: "/images/avatars.jpg",
+        alt: "Andualem Getachew — Full-Stack Developer",
+      },
+    ],
+  },
+
+  // ── App / PWA icons ───────────────────────────────────────────────────────
   icons: {
-    icon: "/favicon.ico",
-  }
+    icon: [
+      { url: "/icon.jpg", type: "image/jpeg" },
+    ],
+    apple: [
+      { url: "/images/avatars.jpg", sizes: "180x180", type: "image/jpeg" },
+    ],
+    shortcut: "/icon.jpg",
+  },
+
+  // ── Verification (add tokens when ready) ──────────────────────────────────
+  // verification: {
+  //   google: "YOUR_GOOGLE_SEARCH_CONSOLE_TOKEN",
+  // },
 };
 
 import AnalyticsTracker from "@/components/AnalyticsTracker";
