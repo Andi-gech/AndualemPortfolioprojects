@@ -18,16 +18,23 @@
 }
 
 .logo {
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-family: var(--font-handwriting), 'Caveat', cursive, sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--text-primary);
   text-decoration: none;
   white-space: nowrap;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease, text-shadow 0.2s ease;
 }
 
 .logo:hover {
-  opacity: 0.8;
+  opacity: 0.95;
+  transform: scale(1.03) rotate(-1deg);
+  text-shadow: 0 0 16px rgba(255, 255, 255, 0.25);
 }
 
 /* Desktop Navigation */
@@ -98,7 +105,7 @@
   }
 
   .logo {
-    font-size: clamp(0.88rem, 4.2vw, 1rem);
+    font-size: clamp(1.25rem, 5.2vw, 1.45rem);
   }
 
   .navLinks,

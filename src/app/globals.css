@@ -12,8 +12,12 @@
   --border-subtle: #18181b;
   --border-hover: #52525b;
 
-  --font-sans: var(--font-geist-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  --font-roboto: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-handwriting: 'Caveat', cursive, sans-serif;
+
+  --font-sans: var(--font-roboto);
   --font-mono: var(--font-geist-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  --font-style-root: normal;
   
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -30,6 +34,7 @@ html {
   color-scheme: dark;
   scroll-behavior: smooth;
   font-family: var(--font-sans);
+  font-style: var(--font-style-root, normal);
   background: var(--bg);
   color: var(--text-primary);
   height: 100%;
@@ -39,6 +44,7 @@ body {
   min-height: 100%;
   background: var(--bg);
   color: var(--text-primary);
+  font-style: var(--font-style-root, normal);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
