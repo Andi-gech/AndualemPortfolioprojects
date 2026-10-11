@@ -86,7 +86,8 @@
   object-fit: contain;
   object-position: left center;
   filter: invert(1) brightness(1.15) drop-shadow(0 0 35px rgba(230, 51, 41, 0.35));
-  will-change: opacity, filter, visibility;
+  transform-origin: center center;
+  will-change: opacity, transform, filter;
   pointer-events: none;
   user-select: none;
 }
