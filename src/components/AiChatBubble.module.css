@@ -2,8 +2,9 @@
   position: fixed;
   bottom: 24px;
   right: 24px;
-  z-index: 1000;
+  z-index: 9999;
   font-family: var(--font-sans);
+  pointer-events: auto;
 }
 
 /* Floating Trigger Button */
@@ -19,6 +20,9 @@
   cursor: pointer;
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(230, 51, 41, 0.2);
+  pointer-events: auto;
 }
 
 .triggerBtn:hover {
@@ -349,7 +353,9 @@
 
   .triggerBtn {
     padding: 8px 14px;
-    min-height: 42px;
+    min-height: 44px;
+    touch-action: manipulation;
+    pointer-events: auto;
   }
 
   .chatWindow {

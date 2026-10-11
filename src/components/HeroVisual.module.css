@@ -1,0 +1,82 @@
+.wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tabBar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 100px;
+  padding: 4px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+.tabBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  border-radius: 100px;
+  padding: 6px 14px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-muted, #777777);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-family: inherit;
+}
+
+.tabBtn:hover {
+  color: #ffffff;
+}
+
+.tabActive {
+  background: #1e1e1e;
+  color: #ffffff;
+  border: 1px solid rgba(230, 51, 41, 0.35);
+  box-shadow: 0 2px 8px rgba(230, 51, 41, 0.25);
+}
+
+.tabIcon {
+  font-size: 0.82rem;
+}
+
+.tabBadge {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.62rem;
+  color: var(--accent, #e63329);
+  background: rgba(230, 51, 41, 0.12);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.contentArea {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.viewPane {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

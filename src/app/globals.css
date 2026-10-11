@@ -1,30 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
 :root {
-  --bg: #000000;
-  --bg-subtle: #09090b;
-  --surface: #121214;
-  --surface-hover: #18181b;
-  
-  --text-primary: #ffffff;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  /* Core palette — DarkFolio X */
+  --bg:            #0a0a0a;
+  --bg-subtle:     #111111;
+  --bg-card:       #141414;
+  --bg-card-hover: #1a1a1a;
+  --surface:       #1c1c1c;
+  --surface-hover: #242424;
 
-  --border: #27272a;
-  --border-subtle: #18181b;
-  --border-hover: #52525b;
+  /* Text */
+  --text-primary:   #f0f0f0;
+  --text-secondary: #888888;
+  --text-muted:     #555555;
 
-  --font-roboto: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  /* Borders */
+  --border:        #2a2a2a;
+  --border-subtle: #1e1e1e;
+  --border-hover:  #444444;
+
+  /* Brand accent — electric red */
+  --accent:        #e63329;
+  --accent-hover:  #ff4a40;
+  --accent-dim:    rgba(230, 51, 41, 0.12);
+  --accent-glow:   rgba(230, 51, 41, 0.25);
+
+  /* Typography */
+  --font-sans: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-handwriting: 'Caveat', cursive, sans-serif;
 
-  --font-sans: var(--font-roboto);
-  --font-mono: var(--font-geist-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-  --font-style-root: normal;
-  
+  /* Radii */
+  --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-lg: 14px;
 }
 
-* {
+/* ── Reset ───────────────────────────────────────────── */
+*, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -34,72 +48,77 @@ html {
   color-scheme: dark;
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-  font-style: var(--font-style-root, normal);
   background: var(--bg);
   color: var(--text-primary);
-  height: 100%;
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
 }
 
 body {
   min-height: 100%;
   background: var(--bg);
   color: var(--text-primary);
-  font-style: var(--font-style-root, normal);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
 }
 
 ::selection {
-  background: #ffffff;
-  color: #000000;
+  background: var(--accent);
+  color: #ffffff;
 }
 
-/* Container */
+/* ── Container ───────────────────────────────────────── */
 .container {
   width: 100%;
-  max-width: 860px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
 }
 
-@media (max-width: 640px) {
-  .container {
-    padding: 0 16px;
-  }
+@media (max-width: 768px) {
+  .container { padding: 0 20px; }
+}
+@media (max-width: 400px) {
+  .container { padding: 0 14px; }
 }
 
-@media (max-width: 360px) {
-  .container {
-    padding: 0 12px;
-  }
+/* ── Links ───────────────────────────────────────────── */
+a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Minimalist Button Elements */
+/* ── Buttons ─────────────────────────────────────────── */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 11px 24px;
   min-height: 44px;
-  background: #ffffff;
-  color: #000000;
-  font-weight: 500;
-  font-size: 0.9rem;
-  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-xs);
   text-decoration: none;
-  border: 1px solid #ffffff;
+  border: 1px solid var(--accent);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-sans);
 }
 
 .btn-primary:hover {
-  background: #e4e4e7;
-  border-color: #e4e4e7;
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-1px);
 }
 
 .btn-secondary {
@@ -107,43 +126,67 @@ body {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 20px;
+  padding: 11px 24px;
   min-height: 44px;
   background: transparent;
-  color: #ffffff;
-  font-weight: 500;
-  font-size: 0.9rem;
-  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  border-radius: var(--radius-xs);
   text-decoration: none;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-hover);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: all 0.2s ease;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  font-family: var(--font-sans);
 }
 
 .btn-secondary:hover {
-  background: #18181b;
-  border-color: var(--border-hover);
+  background: var(--surface);
+  border-color: var(--text-secondary);
 }
 
-/* Links */
-a {
-  color: inherit;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
+/* ── Section label ───────────────────────────────────── */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
 }
 
-/* Section divider */
+.section-label::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* ── Section heading ─────────────────────────────────── */
+.section-heading {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+
+/* ── Divider ─────────────────────────────────────────── */
 .section-divider {
   width: 100%;
   height: 1px;
   background: var(--border-subtle);
-  margin: 64px 0;
+  margin: 80px 0;
 }
 
 @media (max-width: 640px) {
-  .section-divider {
-    margin: 40px 0;
-  }
+  .section-divider { margin: 48px 0; }
 }

@@ -9,24 +9,18 @@ export default function Navbar() {
 
   const closeMenu = () => setMobileMenuOpen(false);
 
-  // Lock body scroll when side drawer is open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
     }
-    return () => {
-      document.body.style.overflow = '';
-    };
+    return () => { document.body.style.overflow = ''; };
   }, [mobileMenuOpen]);
 
-  // Close drawer on Escape key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileMenuOpen) {
-        closeMenu();
-      }
+      if (e.key === 'Escape' && mobileMenuOpen) closeMenu();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -37,6 +31,7 @@ export default function Navbar() {
       <header className={styles.header}>
         <div className={`container ${styles.navInner}`}>
           <a href="#hero" className={styles.logo} onClick={closeMenu}>
+            <span className={styles.logoAccent}>A</span>
             {PORTFOLIO.profile.name}
           </a>
 
@@ -49,7 +44,7 @@ export default function Navbar() {
           </nav>
 
           <a href={`mailto:${PORTFOLIO.profile.email}`} className={styles.emailCta}>
-            Get in touch
+            Hire Me
           </a>
 
           {/* Mobile Toggle Button */}
@@ -64,7 +59,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Side Drawer & Backdrop (Slides in from right to left) */}
+      {/* Side Drawer */}
       {mobileMenuOpen && (
         <div className={styles.drawerOverlay} onClick={closeMenu}>
           <aside
@@ -86,16 +81,16 @@ export default function Navbar() {
 
             <nav className={styles.drawerNav}>
               <a href="#projects" onClick={closeMenu} className={styles.drawerLink}>
-                Projects <span>&rarr;</span>
+                Projects <span className={styles.drawerArrow}>→</span>
               </a>
               <a href="#skills" onClick={closeMenu} className={styles.drawerLink}>
-                Tech Stack <span>&rarr;</span>
+                Tech Stack <span className={styles.drawerArrow}>→</span>
               </a>
               <a href="#education" onClick={closeMenu} className={styles.drawerLink}>
-                Background & Credentials <span>&rarr;</span>
+                Background <span className={styles.drawerArrow}>→</span>
               </a>
               <a href="#contact" onClick={closeMenu} className={styles.drawerLink}>
-                Contact Andualem <span>&rarr;</span>
+                Contact <span className={styles.drawerArrow}>→</span>
               </a>
             </nav>
 
@@ -119,22 +114,12 @@ export default function Navbar() {
               </a>
 
               <div className={styles.drawerMeta}>
-                <a
-                  href={PORTFOLIO.profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.drawerMetaLink}
-                >
-                  GitHub &nearr;
+                <a href={PORTFOLIO.profile.github} target="_blank" rel="noopener noreferrer" className={styles.drawerMetaLink}>
+                  GitHub ↗
                 </a>
-                <span className={styles.drawerMetaDot}>&bull;</span>
-                <a
-                  href={PORTFOLIO.profile.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.drawerMetaLink}
-                >
-                  LinkedIn &nearr;
+                <span className={styles.drawerMetaDot}>•</span>
+                <a href={PORTFOLIO.profile.linkedin} target="_blank" rel="noopener noreferrer" className={styles.drawerMetaLink}>
+                  LinkedIn ↗
                 </a>
               </div>
             </div>

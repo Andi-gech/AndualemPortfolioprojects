@@ -9,9 +9,15 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className={styles.section}>
       <div className="container">
-        <div className={styles.header}>
-          <h2 className={styles.title}>Projects</h2>
-          <p className={styles.subtitle}>Selected applications and software projects.</p>
+        <div className={styles.sectionTop}>
+          <div className={styles.titleBlock}>
+            <div className={styles.label}>Selected Work</div>
+            <h2 className={styles.title}>Projects</h2>
+            <p className={styles.subtitle}>Applications and software I&apos;ve shipped.</p>
+          </div>
+          <a href={PORTFOLIO.profile.github} target="_blank" rel="noopener noreferrer" className={styles.viewAllLink}>
+            View All on GitHub →
+          </a>
         </div>
 
         <div className={styles.projectsList}>
@@ -34,8 +40,9 @@ export default function ProjectsSection() {
                           alt={project.title}
                           fill
                           className={styles.projectImg}
-                          sizes="(max-width: 768px) 100vw, 360px"
+                          sizes="(max-width: 860px) 100vw, 550px"
                         />
+                        <div className={styles.imageOverlay} />
                       </a>
                     ) : (
                       <div className={styles.imageContainer}>
@@ -44,8 +51,9 @@ export default function ProjectsSection() {
                           alt={project.title}
                           fill
                           className={styles.projectImg}
-                          sizes="(max-width: 768px) 100vw, 360px"
+                          sizes="(max-width: 860px) 100vw, 550px"
                         />
+                        <div className={styles.imageOverlay} />
                       </div>
                     )}
                   </div>
@@ -62,7 +70,7 @@ export default function ProjectsSection() {
                           className={styles.titleLink}
                         >
                           {project.title}
-                          <span className={styles.externalIcon}> &nearr;</span>
+                          <span className={styles.externalIcon}> ↗</span>
                         </a>
                       </h3>
                     ) : (
@@ -70,9 +78,7 @@ export default function ProjectsSection() {
                     )}
                     <div className={styles.tags}>
                       {project.tags.map((tag) => (
-                        <span key={tag} className={styles.tag}>
-                          {tag}
-                        </span>
+                        <span key={tag} className={styles.tag}>{tag}</span>
                       ))}
                     </div>
                   </div>
@@ -89,7 +95,7 @@ export default function ProjectsSection() {
                           rel="noopener noreferrer"
                           className={styles.websiteBtn}
                         >
-                          Visit Website &nearr;
+                          Visit Website ↗
                         </a>
                       )}
                       {project.githubUrl && (
@@ -99,7 +105,7 @@ export default function ProjectsSection() {
                           rel="noopener noreferrer"
                           className={styles.textLink}
                         >
-                          View on GitHub &rarr;
+                          View on GitHub →
                         </a>
                       )}
                     </div>

@@ -1,6 +1,7 @@
 .footer {
   border-top: 1px solid var(--border-subtle);
-  padding: 32px 0 40px 0;
+  padding: 40px 0 48px 0;
+  background: var(--bg);
 }
 
 .inner {
@@ -11,25 +12,56 @@
   gap: 16px;
 }
 
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brandDot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  background: var(--accent);
+  border-radius: var(--radius-xs);
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.brandName {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
 .copy {
-  font-size: 0.82rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
+  letter-spacing: 0.02em;
 }
 
 .footerActions {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 20px;
 }
 
 .footerLink {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
   text-decoration: none;
   transition: color 0.15s ease;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
+  letter-spacing: 0.02em;
 }
 
 .footerLink:hover {
@@ -37,34 +69,38 @@
 }
 
 .topBtn {
-  background: transparent;
-  border: none;
-  font-size: 0.82rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: color 0.15s ease;
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
+  transition: all 0.15s ease;
+  padding: 7px 14px;
+  border-radius: var(--radius-xs);
+  letter-spacing: 0.02em;
+  font-family: var(--font-sans);
 }
 
 .topBtn:hover {
   color: var(--text-primary);
+  border-color: var(--border-hover);
+  background: var(--surface);
 }
 
 @media (max-width: 640px) {
   .footer {
-    padding: 28px 0 88px 0; /* extra bottom padding so sticky AI bubble doesn't occlude footer content */
+    padding: 28px 0 96px 0;
   }
 
   .inner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: 18px;
   }
 
   .footerActions {
     width: 100%;
-    justify-content: flex-start;
+    justify-content: space-between;
   }
 }

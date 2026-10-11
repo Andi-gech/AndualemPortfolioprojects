@@ -13,8 +13,8 @@ interface Partner {
 export default function WorkedWithMarquee() {
   const partners: Partner[] = [
     {
-      name: 'Ethio Net',
-      tag: 'Telecommunications & Network',
+      name: 'EthioNet Agency',
+      tag: 'Translation & Digital Services',
       logoSrc: '/images/logo-ethionet.png',
     },
     {
@@ -29,13 +29,16 @@ export default function WorkedWithMarquee() {
     },
   ];
 
-  // Repeat items for a continuous, seamless loop
   const displayList = [...partners, ...partners, ...partners, ...partners];
 
   return (
-    <section className={styles.marqueeSection} aria-label="Organizations worked with">
+    <section id="worked-with-section" className={styles.marqueeSection} aria-label="Organizations worked with">
       <div className="container">
-        <p className={styles.label}>Worked With</p>
+        <div className={styles.labelRow}>
+          <div className={styles.labelLine} />
+          <span className={styles.label}>Worked With</span>
+          <div className={styles.labelLine} />
+        </div>
       </div>
 
       <div className={styles.marqueeContainer}>
@@ -46,8 +49,8 @@ export default function WorkedWithMarquee() {
                 <Image
                   src={item.logoSrc}
                   alt={`${item.name} logo`}
-                  width={36}
-                  height={36}
+                  width={32}
+                  height={32}
                   className={styles.logoImg}
                 />
               </div>

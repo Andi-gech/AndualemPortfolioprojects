@@ -53,6 +53,16 @@ export const PORTFOLIO = {
 
   projects: [
     {
+      id: "ethionet-agency",
+      title: "EthioNet Translation & Digital Services",
+      summary: "Enterprise digital platform and agency portal bridging professional translation, software development, and digital solutions across East Africa.",
+      details: "Features multi-language localization workflows (Amharic, Afaan Oromoo, Tigrinya), client request management, order tracking, and scalable Next.js architecture.",
+      image: "/images/project-ethionet.png",
+      tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Localization"],
+      websiteUrl: "https://ethionetagency.com/",
+      githubUrl: "https://github.com/andi-gech"
+    },
+    {
       id: "quizly-ai",
       title: "Quizly AI",
       summary: "AI-powered quiz generator mobile application creating tailored tests from PDF and PPT documents.",

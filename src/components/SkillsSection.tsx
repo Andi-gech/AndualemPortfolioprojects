@@ -9,8 +9,9 @@ export default function SkillsSection() {
     <section id="skills" className={styles.section}>
       <div className="container">
         <div className={styles.header}>
+          <div className={styles.label}>What I Work With</div>
           <h2 className={styles.title}>Technical Stack</h2>
-          <p className={styles.subtitle}>Languages, frameworks, and infrastructure tools.</p>
+          <p className={styles.subtitle}>Languages, frameworks, and infrastructure tools I use daily.</p>
         </div>
 
         <div className={styles.grid}>

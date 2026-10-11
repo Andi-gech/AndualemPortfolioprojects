@@ -12,13 +12,25 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
-        <p className={styles.copy}>
-          &copy; {new Date().getFullYear()} {PORTFOLIO.profile.name}. All rights reserved.
-        </p>
+        <div className={styles.left}>
+          <div className={styles.brandRow}>
+            <span className={styles.brandDot}>A</span>
+            <span className={styles.brandName}>{PORTFOLIO.profile.name}</span>
+          </div>
+          <p className={styles.copy}>
+            &copy; {new Date().getFullYear()} {PORTFOLIO.profile.name}. All rights reserved.
+          </p>
+        </div>
 
         <div className={styles.footerActions}>
+          <a href={PORTFOLIO.profile.github} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+            GitHub ↗
+          </a>
+          <a href={PORTFOLIO.profile.linkedin} target="_blank" rel="noopener noreferrer" className={styles.footerLink}>
+            LinkedIn ↗
+          </a>
           <button onClick={scrollToTop} className={styles.topBtn} aria-label="Scroll back to top">
-            Back to top &uarr;
+            Back to top ↑
           </button>
         </div>
       </div>

@@ -11,10 +11,10 @@ export default function EducationAndAwards() {
         {/* Education */}
         <div className={styles.block}>
           <div className={styles.header}>
+            <div className={styles.label}>Academic</div>
             <h2 className={styles.title}>Education &amp; Training</h2>
             <p className={styles.subtitle}>Academic background and professional certifications.</p>
           </div>
-
           <div className={styles.list}>
             {PORTFOLIO.education.map((edu) => (
               <div key={edu.id} className={styles.item}>
@@ -24,7 +24,7 @@ export default function EducationAndAwards() {
                 <div className={styles.contentCol}>
                   <h3 className={styles.itemTitle}>{edu.degree}</h3>
                   <p className={styles.institution}>
-                    {edu.institution} {edu.location ? `— ${edu.location}` : ''}
+                    {edu.institution}{edu.location ? ` — ${edu.location}` : ''}
                   </p>
                 </div>
               </div>
@@ -35,9 +35,9 @@ export default function EducationAndAwards() {
         {/* Awards */}
         <div className={styles.block}>
           <div className={styles.header}>
+            <div className={styles.label}>Recognition</div>
             <h2 className={styles.title}>Awards &amp; Recognition</h2>
           </div>
-
           <div className={styles.list}>
             {PORTFOLIO.awards.map((award) => (
               <div key={award.id} className={styles.item}>
@@ -54,12 +54,12 @@ export default function EducationAndAwards() {
           </div>
         </div>
 
-        {/* Volunteer Experience */}
+        {/* Volunteer */}
         <div className={styles.block}>
           <div className={styles.header}>
+            <div className={styles.label}>Community</div>
             <h2 className={styles.title}>Volunteer Experience</h2>
           </div>
-
           <div className={styles.list}>
             {PORTFOLIO.volunteer.map((vol) => (
               <div key={vol.id} className={styles.item}>
