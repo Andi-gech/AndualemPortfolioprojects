@@ -21,6 +21,7 @@ interface AnalyticsData {
   totalViews: number;
   uniqueVisitors: number;
   todayViews: number;
+  todayUniqueVisitors?: number;
   totalMessages: number;
   unreadMessages: number;
   countries: Array<{ country: string; code: string; count: number; percentage: number }>;
@@ -76,30 +77,23 @@ export default function AdminPage() {
   const [sendingReply, setSendingReply] = useState(false);
   const [replyFeedback, setReplyFeedback] = useState<{ id: string; text: string } | null>(null);
 
-  // Device Exclusion State (Exclude own phone/PC from analytics)
-  const [isDeviceExcluded, setIsDeviceExcluded] = useState<boolean>(true);
+  // Device Exclusion State (Only excluded if explicitly toggled)
+  const [isDeviceExcluded, setIsDeviceExcluded] = useState<boolean>(false);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const excluded =
         localStorage.getItem('andualem_ignore_analytics') === '1' ||
-        document.cookie.includes('andualem_ignore_analytics=1') ||
-        document.cookie.includes('andualem_admin_session=');
+        document.cookie.includes('andualem_ignore_analytics=1');
       setIsDeviceExcluded(excluded);
-      if (!excluded) {
-        // Automatically exclude this device when logged into admin
-        localStorage.setItem('andualem_ignore_analytics', '1');
-        document.cookie = 'andualem_ignore_analytics=1; path=/; max-age=315360000; SameSite=Lax';
-        setIsDeviceExcluded(true);
-      }
     }
   }, [authenticated]);
 
-  // Visits Filtering & Exclusion States
+  // Visits Filtering & Exclusion States (Fast 30-day window by default)
   const [visitSearch, setVisitSearch] = useState('');
   const [visitDeviceFilter, setVisitDeviceFilter] = useState<'all' | 'Mobile' | 'Desktop' | 'Tablet'>('all');
   const [visitCountryFilter, setVisitCountryFilter] = useState<string>('all');
-  const [visitTimeFilter, setVisitTimeFilter] = useState<'today' | '24h' | '7days' | '30days'>('today');
+  const [visitTimeFilter, setVisitTimeFilter] = useState<'today' | '24h' | '7days' | '30days'>('30days');
   const [newExcludeIpInput, setNewExcludeIpInput] = useState('');
   const [actionLoading, setActionLoading] = useState(false);
 
@@ -424,8 +418,11 @@ export default function AdminPage() {
     }
 
     if (visitTimeFilter === 'today') {
-      const todayStr = new Date().toISOString().split('T')[0];
-      if (!v.timestamp.startsWith(todayStr)) return false;
+      const todayUtc = new Date().toISOString().split('T')[0];
+      const todayLocal = new Date().toLocaleDateString('en-CA');
+      const vDateUtc = v.timestamp.split('T')[0];
+      const vDateLocal = new Date(v.timestamp).toLocaleDateString('en-CA');
+      if (vDateUtc !== todayUtc && vDateLocal !== todayLocal) return false;
     } else if (visitTimeFilter === '24h') {
       const oneDayAgo = Date.now() - 24 * 60 * 60 * 1000;
       if (new Date(v.timestamp).getTime() < oneDayAgo) return false;
@@ -666,15 +663,17 @@ export default function AdminPage() {
             <div className={styles.kpiValueRow}>
               <span className={styles.kpiValue}>{analytics?.totalViews ?? 0}</span>
             </div>
-            <span className={styles.kpiSub}>Today: +{analytics?.todayViews ?? 0} views</span>
+            <span className={styles.kpiSub}>
+              Today: +{analytics?.todayViews ?? 0} views ({analytics?.todayUniqueVisitors ?? 0} unique)
+            </span>
           </div>
 
           <div className={styles.kpiCard}>
-            <span className={styles.kpiLabel}>Unique Visitors</span>
+            <span className={styles.kpiLabel}>Daily Unique Visitors</span>
             <div className={styles.kpiValueRow}>
               <span className={styles.kpiValue}>{analytics?.uniqueVisitors ?? 0}</span>
             </div>
-            <span className={styles.kpiSub}>Distinct IP addresses</span>
+            <span className={styles.kpiSub}>Unique visits per day (yesterday + today)</span>
           </div>
 
           <div className={styles.kpiCard}>
@@ -1129,20 +1128,20 @@ export default function AdminPage() {
                   onChange={(e) => setVisitTimeFilter(e.target.value as any)}
                   className={styles.filterSelect}
                 >
-                  <option value="today">Today Only</option>
-                  <option value="24h">Last 24 Hours</option>
-                  <option value="7days">Last 7 Days</option>
                   <option value="30days">Last 30 Days (Fast Max)</option>
+                  <option value="7days">Last 7 Days</option>
+                  <option value="24h">Last 24 Hours</option>
+                  <option value="today">Today Only</option>
                 </select>
 
-                {(visitSearch || visitDeviceFilter !== 'all' || visitCountryFilter !== 'all' || visitTimeFilter !== 'today') && (
+                {(visitSearch || visitDeviceFilter !== 'all' || visitCountryFilter !== 'all' || visitTimeFilter !== '30days') && (
                   <button
                     type="button"
                     onClick={() => {
                       setVisitSearch('');
                       setVisitDeviceFilter('all');
                       setVisitCountryFilter('all');
-                      setVisitTimeFilter('today');
+                      setVisitTimeFilter('30days');
                     }}
                     className={styles.filterResetBtn}
                   >
@@ -1160,7 +1159,7 @@ export default function AdminPage() {
                       setVisitSearch('');
                       setVisitDeviceFilter('all');
                       setVisitCountryFilter('all');
-                      setVisitTimeFilter('today');
+                      setVisitTimeFilter('30days');
                     }}
                     style={{ background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer', textDecoration: 'underline' }}
                   >

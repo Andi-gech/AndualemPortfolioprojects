@@ -24,14 +24,13 @@ export default function AnalyticsTracker() {
         }
       } catch {}
 
-      // 2. Check if this device is marked as Admin or Excluded
+      // 2. Check if this device is explicitly marked as Excluded
       const isExcluded =
         localStorage.getItem('andualem_ignore_analytics') === '1' ||
-        document.cookie.includes('andualem_ignore_analytics=1') ||
-        document.cookie.includes('andualem_admin_session=');
+        document.cookie.includes('andualem_ignore_analytics=1');
 
       if (isExcluded) {
-        // Do not record visits or clicks from your own devices
+        // Do not record visits or clicks from explicitly excluded devices
         return;
       }
     }

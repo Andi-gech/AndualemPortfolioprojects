@@ -49,11 +49,10 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
 
-    // Exclude Admin or tagged devices (e.g. your phone or PC with dynamic IP)
-    const isAdmin = getSessionFromRequest(req);
+    // Exclude explicitly tagged devices (e.g. if you clicked 'Exclude This Device' or used ?exclude_me=1)
     const isExcludedDevice = req.cookies.get('andualem_ignore_analytics')?.value === '1';
-    if (isAdmin || isExcludedDevice || body.ignoreAnalytics === true) {
-      return NextResponse.json({ success: true, ignored: true, reason: 'admin_device_excluded' });
+    if (isExcludedDevice || body.ignoreAnalytics === true) {
+      return NextResponse.json({ success: true, ignored: true, reason: 'device_explicitly_excluded' });
     }
 
     // If click tracking
@@ -67,9 +66,10 @@ export async function POST(req: NextRequest) {
     const realIp = req.headers.get('x-real-ip');
     let ip = (forwardedFor ? forwardedFor.split(',')[0].trim() : realIp) || '';
 
-    // Ignore localhost development visits so dev testing does not pollute MongoDB
-    if (!ip || ip === '::1' || ip === '127.0.0.1' || ip === 'localhost') {
-      return NextResponse.json({ success: true, ignored: true, reason: 'localhost_dev' });
+    // Handle localhost in development
+    const isLocalhost = !ip || ip === '::1' || ip === '127.0.0.1' || ip === 'localhost';
+    if (isLocalhost) {
+      ip = '127.0.0.1';
     }
 
     const countryCode =
@@ -78,11 +78,12 @@ export async function POST(req: NextRequest) {
       body.countryCode ||
       '';
 
-    const country =
-      (countryCode && COUNTRY_MAP[countryCode]) ||
-      req.headers.get('x-vercel-ip-country-region') ||
-      body.country ||
-      (countryCode ? countryCode : 'Unknown');
+    const country = isLocalhost
+      ? 'Local Development'
+      : (countryCode && COUNTRY_MAP[countryCode]) ||
+        req.headers.get('x-vercel-ip-country-region') ||
+        body.country ||
+        (countryCode ? countryCode : 'Unknown');
 
     const city =
       req.headers.get('x-vercel-ip-city') ||

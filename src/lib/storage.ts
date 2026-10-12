@@ -291,13 +291,9 @@ export async function recordVisit(entry: {
     const db = await getDb();
     if (!db) return null;
 
-    // Fast check if IP or subnet is in excluded list
-    const excludedDoc = await db.collection('excluded_ips').findOne({
-      $or: [
-        { ip: entry.ip },
-        { ip: { $regex: `^${entry.ip.split('.').slice(0, 2).join('\\.')}` } },
-      ],
-    });
+    // Fast check if IP is in excluded list (exact match)
+    const cleanIp = entry.ip.trim();
+    const excludedDoc = await db.collection('excluded_ips').findOne({ ip: cleanIp });
 
     if (excludedDoc) {
       return null;
@@ -306,7 +302,7 @@ export async function recordVisit(entry: {
     const newVisit: VisitRecord = {
       id: `vis-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       timestamp: new Date().toISOString(),
-      ip: entry.ip,
+      ip: cleanIp,
       country: entry.country || 'Unknown',
       countryCode: entry.countryCode || '',
       city: entry.city || '',
@@ -408,8 +404,21 @@ export async function getDemographicsSummary(days = 30) {
     );
 
     const totalViews = visits.length;
-    const uniqueIps = new Set(visits.map((v) => v.ip)).size;
-    const todayViews = visits.filter((v) => v.timestamp.startsWith(todayStr)).length;
+
+    // Unique per day: if someone visits yesterday and today, both days count as unique!
+    // Key is `YYYY-MM-DD_IP`
+    const dailyUniqueSet = new Set(
+      visits.map((v) => `${v.timestamp.slice(0, 10)}_${v.ip}`)
+    );
+    const dailyUniqueCount = dailyUniqueSet.size;
+
+    // Today / Last 24 Hours visits & uniques
+    const last24hIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const todayVisits = visits.filter(
+      (v) => v.timestamp.slice(0, 10) === todayStr || v.timestamp >= last24hIso
+    );
+    const todayViews = todayVisits.length;
+    const todayUniqueVisitors = new Set(todayVisits.map((v) => v.ip)).size;
 
     // Countries aggregation
     const countryCounts: Record<string, { count: number; code: string }> = {};
@@ -451,8 +460,9 @@ export async function getDemographicsSummary(days = 30) {
 
     return {
       totalViews,
-      uniqueVisitors: uniqueIps,
+      uniqueVisitors: dailyUniqueCount,
       todayViews,
+      todayUniqueVisitors,
       totalMessages: messages.length,
       unreadMessages: unreadMessagesCount,
       countries,
