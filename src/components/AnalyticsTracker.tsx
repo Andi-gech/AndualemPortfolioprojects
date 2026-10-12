@@ -4,7 +4,39 @@ import { useEffect } from 'react';
 
 export default function AnalyticsTracker() {
   useEffect(() => {
-    // Record visit
+    // 1. One-tap URL handler: e.g. visit https://andualem.dev/?exclude_me=1 from your phone
+    if (typeof window !== 'undefined') {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('exclude_me') === '1' || urlParams.get('admin_ignore') === '1') {
+          localStorage.setItem('andualem_ignore_analytics', '1');
+          document.cookie = 'andualem_ignore_analytics=1; path=/; max-age=315360000; SameSite=Lax';
+          // Clean the query parameter from URL bar
+          const cleanUrl = window.location.pathname + window.location.hash;
+          window.history.replaceState({}, document.title, cleanUrl);
+          alert('🛡️ Success: This device (phone/PC) has been permanently excluded from your portfolio analytics.');
+        } else if (urlParams.get('include_me') === '1') {
+          localStorage.removeItem('andualem_ignore_analytics');
+          document.cookie = 'andualem_ignore_analytics=; path=/; max-age=0; SameSite=Lax';
+          const cleanUrl = window.location.pathname + window.location.hash;
+          window.history.replaceState({}, document.title, cleanUrl);
+          alert('Device restored: analytics tracking re-enabled.');
+        }
+      } catch {}
+
+      // 2. Check if this device is marked as Admin or Excluded
+      const isExcluded =
+        localStorage.getItem('andualem_ignore_analytics') === '1' ||
+        document.cookie.includes('andualem_ignore_analytics=1') ||
+        document.cookie.includes('andualem_admin_session=');
+
+      if (isExcluded) {
+        // Do not record visits or clicks from your own devices
+        return;
+      }
+    }
+
+    // Record visit for genuine visitors
     try {
       fetch('/api/analytics/track', {
         method: 'POST',

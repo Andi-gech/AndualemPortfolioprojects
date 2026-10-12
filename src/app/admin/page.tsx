@@ -38,6 +38,7 @@ interface AnalyticsData {
     path: string;
   }>;
   clicks: Record<string, number>;
+  excludedIps?: string[];
   storageType: string;
 }
 
@@ -74,6 +75,114 @@ export default function AdminPage() {
   const [replyText, setReplyText] = useState('');
   const [sendingReply, setSendingReply] = useState(false);
   const [replyFeedback, setReplyFeedback] = useState<{ id: string; text: string } | null>(null);
+
+  // Device Exclusion State (Exclude own phone/PC from analytics)
+  const [isDeviceExcluded, setIsDeviceExcluded] = useState<boolean>(true);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const excluded =
+        localStorage.getItem('andualem_ignore_analytics') === '1' ||
+        document.cookie.includes('andualem_ignore_analytics=1') ||
+        document.cookie.includes('andualem_admin_session=');
+      setIsDeviceExcluded(excluded);
+      if (!excluded) {
+        // Automatically exclude this device when logged into admin
+        localStorage.setItem('andualem_ignore_analytics', '1');
+        document.cookie = 'andualem_ignore_analytics=1; path=/; max-age=315360000; SameSite=Lax';
+        setIsDeviceExcluded(true);
+      }
+    }
+  }, [authenticated]);
+
+  // Visits Filtering & Exclusion States
+  const [visitSearch, setVisitSearch] = useState('');
+  const [visitDeviceFilter, setVisitDeviceFilter] = useState<'all' | 'Mobile' | 'Desktop' | 'Tablet'>('all');
+  const [visitCountryFilter, setVisitCountryFilter] = useState<string>('all');
+  const [visitTimeFilter, setVisitTimeFilter] = useState<'all' | 'today' | '7days'>('all');
+  const [newExcludeIpInput, setNewExcludeIpInput] = useState('');
+  const [actionLoading, setActionLoading] = useState(false);
+
+  const handleExcludeIp = async (ipToExclude: string, purgePast = true) => {
+    if (!ipToExclude || !ipToExclude.trim()) return;
+    const cleanIp = ipToExclude.trim();
+    const confirmMsg = purgePast
+      ? `Exclude IP "${cleanIp}" and delete its existing visits from your analytics statistics?`
+      : `Exclude IP "${cleanIp}" from future analytics tracking?`;
+    if (!window.confirm(confirmMsg)) return;
+
+    setActionLoading(true);
+    try {
+      const res = await fetch('/api/admin/analytics', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'exclude_ip',
+          ip: cleanIp,
+          deletePastVisits: purgePast,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.summary) {
+        setAnalytics(data.summary);
+        setNewExcludeIpInput('');
+        setToast({ id: `toast-${Date.now()}`, text: `IP ${cleanIp} added to exclusion list.` });
+      } else {
+        alert(data.error || 'Failed to exclude IP');
+      }
+    } catch {
+      alert('Error updating IP exclusion list');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleRemoveExcludedIp = async (ipToRemove: string) => {
+    setActionLoading(true);
+    try {
+      const res = await fetch('/api/admin/analytics', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'remove_excluded_ip',
+          ip: ipToRemove,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.summary) {
+        setAnalytics(data.summary);
+        setToast({ id: `toast-${Date.now()}`, text: `IP ${ipToRemove} unblocked.` });
+      }
+    } catch {
+      alert('Error removing IP exclusion');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleDeleteVisit = async (visitId: string) => {
+    if (!window.confirm('Delete this visit record?')) return;
+    setActionLoading(true);
+    try {
+      const res = await fetch('/api/admin/analytics', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'delete_visit',
+          id: visitId,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.summary) {
+        setAnalytics(data.summary);
+        setToast({ id: `toast-${Date.now()}`, text: 'Visit record deleted.' });
+      }
+    } catch {
+      alert('Error deleting visit');
+    } finally {
+      setActionLoading(false);
+    }
+  };
 
   // Check existing session
   const checkSession = useCallback(async () => {
@@ -292,6 +401,39 @@ export default function AdminPage() {
     return m.status === msgFilter;
   });
 
+  // Filtered visits calculation
+  const filteredVisits = (analytics?.recentVisits || []).filter((v) => {
+    if (visitSearch) {
+      const q = visitSearch.toLowerCase().trim();
+      const match =
+        v.ip.toLowerCase().includes(q) ||
+        (v.city || '').toLowerCase().includes(q) ||
+        v.country.toLowerCase().includes(q) ||
+        v.device.toLowerCase().includes(q) ||
+        v.browser.toLowerCase().includes(q) ||
+        v.path.toLowerCase().includes(q);
+      if (!match) return false;
+    }
+
+    if (visitDeviceFilter !== 'all' && v.device !== visitDeviceFilter) {
+      return false;
+    }
+
+    if (visitCountryFilter !== 'all' && v.country !== visitCountryFilter) {
+      return false;
+    }
+
+    if (visitTimeFilter === 'today') {
+      const todayStr = new Date().toISOString().split('T')[0];
+      if (!v.timestamp.startsWith(todayStr)) return false;
+    } else if (visitTimeFilter === '7days') {
+      const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+      if (new Date(v.timestamp).getTime() < sevenDaysAgo) return false;
+    }
+
+    return true;
+  });
+
   const unreadCount = messages.filter((m) => m.status === 'unread').length;
 
   // Auto-dismiss toast timer
@@ -462,6 +604,31 @@ export default function AdminPage() {
           </div>
 
           <div className={styles.headerActions}>
+            <button
+              onClick={() => {
+                const current = localStorage.getItem('andualem_ignore_analytics') === '1';
+                if (current) {
+                  localStorage.removeItem('andualem_ignore_analytics');
+                  document.cookie = 'andualem_ignore_analytics=; path=/; max-age=0; SameSite=Lax';
+                  setIsDeviceExcluded(false);
+                  alert('This device will now be tracked in analytics.');
+                } else {
+                  localStorage.setItem('andualem_ignore_analytics', '1');
+                  document.cookie = 'andualem_ignore_analytics=1; path=/; max-age=315360000; SameSite=Lax';
+                  setIsDeviceExcluded(true);
+                  alert('🛡️ This device (phone/PC) is now permanently EXCLUDED from analytics, regardless of dynamic IP changes.');
+                }
+              }}
+              className={styles.navLinkBtn}
+              style={{
+                borderColor: isDeviceExcluded ? 'rgba(16, 185, 129, 0.4)' : 'var(--border)',
+                color: isDeviceExcluded ? '#10b981' : 'var(--text-secondary)',
+                background: isDeviceExcluded ? 'rgba(16, 185, 129, 0.08)' : 'transparent',
+              }}
+              title="Toggle whether this device/phone visits are excluded from analytics"
+            >
+              {isDeviceExcluded ? '🛡️ This Device Excluded' : '⚠️ Exclude This Device'}
+            </button>
             <button onClick={loadDashboardData} className={styles.navLinkBtn} title="Reload live data">
               {loadingData ? 'Syncing...' : 'Refresh ⟳'}
             </button>
@@ -832,40 +999,208 @@ export default function AdminPage() {
               </div>
             </div>
 
-            {/* Live Real-time Visitor Stream */}
-            <div className={styles.tableCard} style={{ marginTop: '12px' }}>
-              <div className={styles.sectionHeaderRow} style={{ marginBottom: '14px' }}>
-                <h3 className={styles.sectionTitle}>Live Visitor Activity Stream</h3>
-                <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
-                  Showing latest {analytics?.recentVisits?.length || 0} visits
-                </span>
+            {/* Excluded IPs Management Card */}
+            <div className={styles.excludedIpsCard} style={{ marginTop: '16px' }}>
+              <div className={styles.excludedIpsHeader}>
+                <div>
+                  <h4 style={{ color: '#ffffff', fontSize: '0.95rem', fontWeight: 600, margin: 0 }}>
+                    🛡️ Excluded IPs & Subnets Filter
+                  </h4>
+                  <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', margin: '4px 0 0 0' }}>
+                    Visits from these IP addresses or subnets are excluded from analytics metrics and visitor counts.
+                  </p>
+                </div>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    if (newExcludeIpInput) {
+                      handleExcludeIp(newExcludeIpInput, true);
+                    }
+                  }}
+                  style={{ display: 'flex', gap: '8px' }}
+                >
+                  <input
+                    type="text"
+                    value={newExcludeIpInput}
+                    onChange={(e) => setNewExcludeIpInput(e.target.value)}
+                    placeholder="e.g. 196.188.12.84 or 196.188."
+                    className={styles.filterInput}
+                    style={{ minWidth: '180px', padding: '6px 10px', fontSize: '0.8rem' }}
+                  />
+                  <button
+                    type="submit"
+                    disabled={actionLoading || !newExcludeIpInput.trim()}
+                    className={styles.rowActionBtn}
+                    style={{ padding: '6px 12px', background: 'rgba(230, 51, 41, 0.15)', borderColor: 'rgba(230, 51, 41, 0.4)', color: '#ff6b6b' }}
+                  >
+                    + Exclude IP
+                  </button>
+                </form>
               </div>
-              <table className={styles.table}>
-                <thead>
-                  <tr>
-                    <th className={styles.th}>Time</th>
-                    <th className={styles.th}>IP Address</th>
-                    <th className={styles.th}>Location</th>
-                    <th className={styles.th}>Device / OS</th>
-                    <th className={styles.th}>Browser</th>
-                    <th className={styles.th}>Path</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {(analytics?.recentVisits || []).map((v) => (
-                    <tr key={v.id}>
-                      <td className={`${styles.td} ${styles.timeCell}`}>
-                        {new Date(v.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
-                      </td>
-                      <td className={`${styles.td} ${styles.ipCell}`}>{v.ip}</td>
-                      <td className={styles.td}>{v.city ? `${v.city}, ` : ''}{v.country}</td>
-                      <td className={styles.td}>{v.device} &middot; {v.os}</td>
-                      <td className={styles.td}>{v.browser}</td>
-                      <td className={`${styles.td} ${styles.ipCell}`}>{v.path}</td>
-                    </tr>
+
+              <div className={styles.excludedIpsList}>
+                {(analytics?.excludedIps || []).length === 0 ? (
+                  <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', fontStyle: 'italic' }}>
+                    No manual IPs excluded yet. You can exclude any IP below with 1 click.
+                  </span>
+                ) : (
+                  (analytics?.excludedIps || []).map((exIp) => (
+                    <span key={exIp} className={styles.excludedIpTag}>
+                      {exIp}
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveExcludedIp(exIp)}
+                        className={styles.removeIpBtn}
+                        title="Remove IP from exclude list"
+                      >
+                        &times;
+                      </button>
+                    </span>
+                  ))
+                )}
+              </div>
+            </div>
+
+            {/* Live Real-time Visitor Stream with Filter Controls */}
+            <div className={styles.tableCard} style={{ marginTop: '16px' }}>
+              <div className={styles.sectionHeaderRow} style={{ marginBottom: '14px' }}>
+                <div>
+                  <h3 className={styles.sectionTitle}>Live Visitor Activity Stream</h3>
+                  <span style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--text-muted)' }}>
+                    Showing {filteredVisits.length} of {analytics?.recentVisits?.length || 0} recorded visits
+                  </span>
+                </div>
+              </div>
+
+              {/* Filter Bar */}
+              <div className={styles.filterBar}>
+                <input
+                  type="text"
+                  value={visitSearch}
+                  onChange={(e) => setVisitSearch(e.target.value)}
+                  placeholder="🔍 Filter by IP, City, Country, or Page..."
+                  className={styles.filterInput}
+                />
+
+                <select
+                  value={visitDeviceFilter}
+                  onChange={(e) => setVisitDeviceFilter(e.target.value as any)}
+                  className={styles.filterSelect}
+                >
+                  <option value="all">All Devices</option>
+                  <option value="Mobile">Mobile Only</option>
+                  <option value="Desktop">Desktop Only</option>
+                  <option value="Tablet">Tablet Only</option>
+                </select>
+
+                <select
+                  value={visitCountryFilter}
+                  onChange={(e) => setVisitCountryFilter(e.target.value)}
+                  className={styles.filterSelect}
+                >
+                  <option value="all">All Countries</option>
+                  {(analytics?.countries || []).map((c) => (
+                    <option key={c.country} value={c.country}>
+                      {c.country} ({c.count})
+                    </option>
                   ))}
-                </tbody>
-              </table>
+                </select>
+
+                <select
+                  value={visitTimeFilter}
+                  onChange={(e) => setVisitTimeFilter(e.target.value as any)}
+                  className={styles.filterSelect}
+                >
+                  <option value="all">All Time</option>
+                  <option value="today">Today Only</option>
+                  <option value="7days">Last 7 Days</option>
+                </select>
+
+                {(visitSearch || visitDeviceFilter !== 'all' || visitCountryFilter !== 'all' || visitTimeFilter !== 'all') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVisitSearch('');
+                      setVisitDeviceFilter('all');
+                      setVisitCountryFilter('all');
+                      setVisitTimeFilter('all');
+                    }}
+                    className={styles.filterResetBtn}
+                  >
+                    Reset Filters &times;
+                  </button>
+                )}
+              </div>
+
+              {filteredVisits.length === 0 ? (
+                <div style={{ textAlign: 'center', padding: '32px 16px', color: 'var(--text-muted)', fontSize: '0.88rem' }}>
+                  No visits match the current filter criteria.{' '}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVisitSearch('');
+                      setVisitDeviceFilter('all');
+                      setVisitCountryFilter('all');
+                      setVisitTimeFilter('all');
+                    }}
+                    style={{ background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer', textDecoration: 'underline' }}
+                  >
+                    Clear all filters
+                  </button>
+                </div>
+              ) : (
+                <div style={{ overflowX: 'auto' }}>
+                  <table className={styles.table}>
+                    <thead>
+                      <tr>
+                        <th className={styles.th}>Time</th>
+                        <th className={styles.th}>IP Address</th>
+                        <th className={styles.th}>Location</th>
+                        <th className={styles.th}>Device / OS</th>
+                        <th className={styles.th}>Browser</th>
+                        <th className={styles.th}>Path</th>
+                        <th className={styles.th} style={{ textAlign: 'right' }}>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredVisits.map((v) => (
+                        <tr key={v.id}>
+                          <td className={`${styles.td} ${styles.timeCell}`}>
+                            {new Date(v.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                          </td>
+                          <td className={`${styles.td} ${styles.ipCell}`}>{v.ip}</td>
+                          <td className={styles.td}>{v.city ? `${v.city}, ` : ''}{v.country}</td>
+                          <td className={styles.td}>{v.device} &middot; {v.os}</td>
+                          <td className={styles.td}>{v.browser}</td>
+                          <td className={`${styles.td} ${styles.ipCell}`}>{v.path}</td>
+                          <td className={styles.td} style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                            <div style={{ display: 'inline-flex', gap: '6px' }}>
+                              <button
+                                type="button"
+                                onClick={() => handleExcludeIp(v.ip, true)}
+                                className={`${styles.rowActionBtn} ${styles.rowActionDanger}`}
+                                title={`Exclude IP ${v.ip} from all stats`}
+                                disabled={actionLoading}
+                              >
+                                🛡️ Exclude IP
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteVisit(v.id)}
+                                className={styles.rowActionBtn}
+                                title="Delete this visit log entry"
+                                disabled={actionLoading}
+                              >
+                                ✕ Delete
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           </section>
         )}

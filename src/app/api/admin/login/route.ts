@@ -29,6 +29,15 @@ export async function POST(req: NextRequest) {
     });
 
     setSessionCookie(res, token);
+
+    // Also set a 10-year permanent device exclusion cookie so this phone/PC is NEVER tracked in analytics, even when dynamic IPs change daily
+    res.cookies.set('andualem_ignore_analytics', '1', {
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 60 * 60 * 24 * 365 * 10, // 10 years
+    });
+
     return res;
   } catch (err: any) {
     return NextResponse.json(

@@ -33,6 +33,7 @@ const DATA_DIR = path.join(process.cwd(), 'data');
 const MESSAGES_FILE = path.join(DATA_DIR, 'messages.json');
 const VISITS_FILE = path.join(DATA_DIR, 'visits.json');
 const CLICKS_FILE = path.join(DATA_DIR, 'clicks.json');
+const EXCLUDED_IPS_FILE = path.join(DATA_DIR, 'excluded_ips.json');
 
 function ensureDataDir() {
   if (!fs.existsSync(DATA_DIR)) {
@@ -366,6 +367,117 @@ export async function getVisits(): Promise<VisitRecord[]> {
   }
 }
 
+export async function getExcludedIps(): Promise<string[]> {
+  try {
+    const db = await getDb();
+    if (db) {
+      const docs = await db.collection('excluded_ips').find({}).toArray();
+      return docs.map((d: any) => d.ip);
+    }
+  } catch (err) {
+    console.warn('[MongoDB getExcludedIps error, falling back to local file]:', err);
+  }
+
+  ensureDataDir();
+  try {
+    if (fs.existsSync(EXCLUDED_IPS_FILE)) {
+      return JSON.parse(fs.readFileSync(EXCLUDED_IPS_FILE, 'utf-8'));
+    }
+  } catch {}
+  return [];
+}
+
+export async function addExcludedIp(rawIp: string): Promise<string[]> {
+  const ip = rawIp.trim();
+  if (!ip) return await getExcludedIps();
+
+  try {
+    const db = await getDb();
+    if (db) {
+      await db.collection('excluded_ips').updateOne(
+        { ip },
+        { $set: { ip, addedAt: new Date().toISOString() } },
+        { upsert: true }
+      );
+      return await getExcludedIps();
+    }
+  } catch (err) {
+    console.warn('[MongoDB addExcludedIp error]:', err);
+  }
+
+  ensureDataDir();
+  const current = await getExcludedIps();
+  if (!current.includes(ip)) {
+    current.push(ip);
+    fs.writeFileSync(EXCLUDED_IPS_FILE, JSON.stringify(current, null, 2), 'utf-8');
+  }
+  return current;
+}
+
+export async function removeExcludedIp(rawIp: string): Promise<string[]> {
+  const ip = rawIp.trim();
+  try {
+    const db = await getDb();
+    if (db) {
+      await db.collection('excluded_ips').deleteOne({ ip });
+      return await getExcludedIps();
+    }
+  } catch (err) {
+    console.warn('[MongoDB removeExcludedIp error]:', err);
+  }
+
+  ensureDataDir();
+  const current = await getExcludedIps();
+  const filtered = current.filter((x) => x !== ip);
+  fs.writeFileSync(EXCLUDED_IPS_FILE, JSON.stringify(filtered, null, 2), 'utf-8');
+  return filtered;
+}
+
+export async function deleteVisit(id: string): Promise<boolean> {
+  try {
+    const db = await getDb();
+    if (db) {
+      const res = await db.collection('visits').deleteOne({
+        $or: [{ _id: id as any }, { id }],
+      });
+      if (res.deletedCount > 0) return true;
+    }
+  } catch (err) {
+    console.warn('[MongoDB deleteVisit error]:', err);
+  }
+
+  initLocalSeedData();
+  const visits = await getVisits();
+  const filtered = visits.filter((v) => v.id !== id);
+  if (filtered.length === visits.length) return false;
+  fs.writeFileSync(VISITS_FILE, JSON.stringify(filtered, null, 2), 'utf-8');
+  return true;
+}
+
+export async function deleteVisitsByIp(rawIp: string): Promise<number> {
+  const ip = rawIp.trim();
+  let count = 0;
+  try {
+    const db = await getDb();
+    if (db) {
+      const res = await db.collection('visits').deleteMany({
+        $or: [{ ip }, { ip: { $regex: `^${ip.replace('.', '\\.')}` } }],
+      });
+      count = res.deletedCount || 0;
+      return count;
+    }
+  } catch (err) {
+    console.warn('[MongoDB deleteVisitsByIp error]:', err);
+  }
+
+  initLocalSeedData();
+  const visits = await getVisits();
+  const filtered = visits.filter((v) => v.ip !== ip && !v.ip.startsWith(ip));
+  count = visits.length - filtered.length;
+  fs.writeFileSync(VISITS_FILE, JSON.stringify(filtered, null, 2), 'utf-8');
+  return count;
+}
+
 export async function recordVisit(entry: {
   ip: string;
   country?: string;
@@ -377,6 +489,22 @@ export async function recordVisit(entry: {
   path?: string;
   referrer?: string;
 }): Promise<VisitRecord> {
+  // Check if IP is in excluded list
+  const excludedIps = await getExcludedIps();
+  if (excludedIps.some((ex) => entry.ip === ex || entry.ip.startsWith(ex))) {
+    return {
+      id: 'ignored',
+      timestamp: new Date().toISOString(),
+      ip: entry.ip,
+      country: entry.country || 'Excluded',
+      countryCode: 'EX',
+      device: entry.device || 'Desktop',
+      browser: entry.browser || 'Excluded',
+      os: entry.os || 'Excluded',
+      path: entry.path || '/',
+    };
+  }
+
   const newVisit: VisitRecord = {
     id: `vis-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
     timestamp: new Date().toISOString(),
@@ -472,9 +600,15 @@ export async function getClicks(): Promise<Record<string, number>> {
 // -----------------------------------------------------------------------
 
 export async function getDemographicsSummary() {
-  const visits = await getVisits();
+  const rawVisits = await getVisits();
   const messages = await getMessages();
   const clicks = await getClicks();
+  const excludedIps = await getExcludedIps();
+
+  // Filter out any visits from excluded IPs or subnets
+  const visits = rawVisits.filter(
+    (v) => !excludedIps.some((ex) => v.ip === ex || v.ip.startsWith(ex))
+  );
 
   const totalViews = visits.length;
   const uniqueIps = new Set(visits.map((v) => v.ip)).size;
@@ -530,8 +664,9 @@ export async function getDemographicsSummary() {
     countries,
     devices: deviceCounts,
     browsers: browserCounts,
-    recentVisits: visits.slice(0, 25),
+    recentVisits: visits.slice(0, 100),
     clicks,
+    excludedIps,
     storageType: (await getDb()) ? 'MongoDB' : 'Local File Store (MongoDB ready upon MONGODB_URI entry)',
   };
 }

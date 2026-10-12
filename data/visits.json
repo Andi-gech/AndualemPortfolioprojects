@@ -1,0 +1,80 @@
+[
+  {
+    "id": "vis-1",
+    "timestamp": "2026-10-12T00:07:05.882Z",
+    "ip": "196.188.12.84",
+    "country": "Ethiopia",
+    "countryCode": "ET",
+    "city": "Addis Ababa",
+    "device": "Desktop",
+    "browser": "Chrome",
+    "os": "Windows 11",
+    "path": "/",
+    "referrer": "Direct"
+  },
+  {
+    "id": "vis-2",
+    "timestamp": "2026-10-11T23:37:05.882Z",
+    "ip": "196.189.201.55",
+    "country": "Ethiopia",
+    "countryCode": "ET",
+    "city": "Bishoftu",
+    "device": "Mobile",
+    "browser": "Safari",
+    "os": "iOS",
+    "path": "/#projects",
+    "referrer": "https://linkedin.com"
+  },
+  {
+    "id": "vis-3",
+    "timestamp": "2026-10-11T22:22:05.882Z",
+    "ip": "52.90.142.11",
+    "country": "United States",
+    "countryCode": "US",
+    "city": "Ashburn",
+    "device": "Desktop",
+    "browser": "Firefox",
+    "os": "Linux",
+    "path": "/",
+    "referrer": "https://github.com/andi-gech"
+  },
+  {
+    "id": "vis-4",
+    "timestamp": "2026-10-11T20:22:05.882Z",
+    "ip": "82.165.197.1",
+    "country": "Germany",
+    "countryCode": "DE",
+    "city": "Frankfurt",
+    "device": "Desktop",
+    "browser": "Chrome",
+    "os": "macOS",
+    "path": "/#projects",
+    "referrer": "https://t.me"
+  },
+  {
+    "id": "vis-5",
+    "timestamp": "2026-10-11T18:22:05.882Z",
+    "ip": "105.163.2.14",
+    "country": "Kenya",
+    "countryCode": "KE",
+    "city": "Nairobi",
+    "device": "Mobile",
+    "browser": "Chrome Mobile",
+    "os": "Android",
+    "path": "/",
+    "referrer": "Direct"
+  },
+  {
+    "id": "vis-6",
+    "timestamp": "2026-10-11T15:42:05.882Z",
+    "ip": "196.188.44.102",
+    "country": "Ethiopia",
+    "countryCode": "ET",
+    "city": "Addis Ababa",
+    "device": "Desktop",
+    "browser": "Edge",
+    "os": "Windows 10",
+    "path": "/#contact",
+    "referrer": "Direct"
+  }
+]

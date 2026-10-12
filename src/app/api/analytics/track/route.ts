@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { recordVisit, recordClick } from '@/lib/storage';
+import { getSessionFromRequest } from '@/lib/auth';
 
 function parseDevice(ua: string): 'Desktop' | 'Mobile' | 'Tablet' {
   if (/ipad|tablet|(android(?!.*mobile))/i.test(ua)) return 'Tablet';
@@ -47,6 +48,13 @@ const COUNTRY_MAP: Record<string, string> = {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
+
+    // Exclude Admin or tagged devices (e.g. your phone or PC with dynamic IP)
+    const isAdmin = getSessionFromRequest(req);
+    const isExcludedDevice = req.cookies.get('andualem_ignore_analytics')?.value === '1';
+    if (isAdmin || isExcludedDevice || body.ignoreAnalytics === true) {
+      return NextResponse.json({ success: true, ignored: true, reason: 'admin_device_excluded' });
+    }
 
     // If click tracking
     if (body.type === 'click' && body.target) {

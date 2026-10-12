@@ -1,0 +1,24 @@
+[
+  {
+    "id": "msg-seed-1",
+    "name": "Dawit Bekele",
+    "email": "dawit.bekele@innovateethio.com",
+    "message": "Hello Andualem, saw your Bishoftu Hub and CaféOS platforms. We are launching a hospitality venture and would love to consult with you on architectural setup.",
+    "createdAt": "2026-10-11T20:22:05.881Z",
+    "ip": "196.188.241.12",
+    "country": "Ethiopia",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/128.0",
+    "status": "unread"
+  },
+  {
+    "id": "msg-seed-2",
+    "name": "Sarah Jenkins",
+    "email": "sjenkins@techrecruiter.co.uk",
+    "message": "Impressive fullstack portfolio and exit exam distinction! Are you open to remote distributed systems engineering opportunities?",
+    "createdAt": "2026-10-10T20:22:05.881Z",
+    "ip": "86.14.120.44",
+    "country": "United Kingdom",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15",
+    "status": "read"
+  }
+]
