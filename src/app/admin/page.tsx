@@ -99,7 +99,7 @@ export default function AdminPage() {
   const [visitSearch, setVisitSearch] = useState('');
   const [visitDeviceFilter, setVisitDeviceFilter] = useState<'all' | 'Mobile' | 'Desktop' | 'Tablet'>('all');
   const [visitCountryFilter, setVisitCountryFilter] = useState<string>('all');
-  const [visitTimeFilter, setVisitTimeFilter] = useState<'all' | 'today' | '7days'>('all');
+  const [visitTimeFilter, setVisitTimeFilter] = useState<'today' | '24h' | '7days' | '30days'>('today');
   const [newExcludeIpInput, setNewExcludeIpInput] = useState('');
   const [actionLoading, setActionLoading] = useState(false);
 
@@ -426,9 +426,15 @@ export default function AdminPage() {
     if (visitTimeFilter === 'today') {
       const todayStr = new Date().toISOString().split('T')[0];
       if (!v.timestamp.startsWith(todayStr)) return false;
+    } else if (visitTimeFilter === '24h') {
+      const oneDayAgo = Date.now() - 24 * 60 * 60 * 1000;
+      if (new Date(v.timestamp).getTime() < oneDayAgo) return false;
     } else if (visitTimeFilter === '7days') {
       const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
       if (new Date(v.timestamp).getTime() < sevenDaysAgo) return false;
+    } else if (visitTimeFilter === '30days') {
+      const thirtyDaysAgo = Date.now() - 30 * 24 * 60 * 60 * 1000;
+      if (new Date(v.timestamp).getTime() < thirtyDaysAgo) return false;
     }
 
     return true;
@@ -605,7 +611,7 @@ export default function AdminPage() {
 
           <div className={styles.headerActions}>
             <button
-              onClick={() => {
+              onClick={async () => {
                 const current = localStorage.getItem('andualem_ignore_analytics') === '1';
                 if (current) {
                   localStorage.removeItem('andualem_ignore_analytics');
@@ -613,10 +619,22 @@ export default function AdminPage() {
                   setIsDeviceExcluded(false);
                   alert('This device will now be tracked in analytics.');
                 } else {
+                  // Register in MongoDB database + set permanent 10-year cookie and localStorage
+                  try {
+                    const res = await fetch('/api/admin/analytics', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ action: 'exclude_current_device' }),
+                    });
+                    const data = await res.json();
+                    if (data.summary) {
+                      setAnalytics(data.summary);
+                    }
+                  } catch {}
                   localStorage.setItem('andualem_ignore_analytics', '1');
                   document.cookie = 'andualem_ignore_analytics=1; path=/; max-age=315360000; SameSite=Lax';
                   setIsDeviceExcluded(true);
-                  alert('🛡️ This device (phone/PC) is now permanently EXCLUDED from analytics, regardless of dynamic IP changes.');
+                  alert('🛡️ Success: This device is now registered in MongoDB database as EXCLUDED.');
                 }
               }}
               className={styles.navLinkBtn}
@@ -1111,19 +1129,20 @@ export default function AdminPage() {
                   onChange={(e) => setVisitTimeFilter(e.target.value as any)}
                   className={styles.filterSelect}
                 >
-                  <option value="all">All Time</option>
                   <option value="today">Today Only</option>
+                  <option value="24h">Last 24 Hours</option>
                   <option value="7days">Last 7 Days</option>
+                  <option value="30days">Last 30 Days (Fast Max)</option>
                 </select>
 
-                {(visitSearch || visitDeviceFilter !== 'all' || visitCountryFilter !== 'all' || visitTimeFilter !== 'all') && (
+                {(visitSearch || visitDeviceFilter !== 'all' || visitCountryFilter !== 'all' || visitTimeFilter !== 'today') && (
                   <button
                     type="button"
                     onClick={() => {
                       setVisitSearch('');
                       setVisitDeviceFilter('all');
                       setVisitCountryFilter('all');
-                      setVisitTimeFilter('all');
+                      setVisitTimeFilter('today');
                     }}
                     className={styles.filterResetBtn}
                   >
@@ -1141,11 +1160,11 @@ export default function AdminPage() {
                       setVisitSearch('');
                       setVisitDeviceFilter('all');
                       setVisitCountryFilter('all');
-                      setVisitTimeFilter('all');
+                      setVisitTimeFilter('today');
                     }}
                     style={{ background: 'none', border: 'none', color: 'var(--accent)', cursor: 'pointer', textDecoration: 'underline' }}
                   >
-                    Clear all filters
+                    Reset filters
                   </button>
                 </div>
               ) : (

@@ -56,6 +56,24 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: true, summary });
     }
 
+    if (action === 'exclude_current_device') {
+      const forwardedFor = req.headers.get('x-forwarded-for');
+      const realIp = req.headers.get('x-real-ip');
+      const currentIp = (forwardedFor ? forwardedFor.split(',')[0].trim() : realIp) || '';
+      if (currentIp && currentIp !== '::1' && currentIp !== '127.0.0.1') {
+        await addExcludedIp(currentIp);
+      }
+      const summary = await getDemographicsSummary();
+      const res = NextResponse.json({ success: true, summary, excludedIp: currentIp });
+      res.cookies.set('andualem_ignore_analytics', '1', {
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        path: '/',
+        maxAge: 60 * 60 * 24 * 365 * 10,
+      });
+      return res;
+    }
+
     return NextResponse.json({ error: 'Invalid action' }, { status: 400 });
   } catch (err: any) {
     return NextResponse.json({ error: err.message }, { status: 500 });

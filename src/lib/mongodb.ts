@@ -1,7 +1,12 @@
 import { MongoClient, Db } from 'mongodb';
 
 const uri = process.env.MONGODB_URI || '';
-const options = {};
+const options = {
+  maxPoolSize: 10,
+  minPoolSize: 1,
+  serverSelectionTimeoutMS: 7000,
+  socketTimeoutMS: 30000,
+};
 
 let client: MongoClient | null = null;
 let clientPromise: Promise<MongoClient> | null = null;
@@ -36,7 +41,9 @@ export async function getMongoClient(): Promise<MongoClient | null> {
   try {
     return await clientPromise;
   } catch (error) {
-    console.warn('[MongoDB] Failed to connect, falling back to local file store:', error);
+    console.error('[MongoDB] Connection error:', error);
+    global._mongoClientPromise = undefined;
+    clientPromise = null;
     return null;
   }
 }
@@ -44,6 +51,6 @@ export async function getMongoClient(): Promise<MongoClient | null> {
 export async function getDb(): Promise<Db | null> {
   const c = await getMongoClient();
   if (!c) return null;
-  const dbName = process.env.MONGODB_DB || 'andualem_portfolio';
+  const dbName = process.env.MONGODB_DB || 'andualemportfolio';
   return c.db(dbName);
 }

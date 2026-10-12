@@ -65,29 +65,29 @@ export async function POST(req: NextRequest) {
     // Otherwise page visit tracking
     const forwardedFor = req.headers.get('x-forwarded-for');
     const realIp = req.headers.get('x-real-ip');
-    let ip = (forwardedFor ? forwardedFor.split(',')[0].trim() : realIp) || '127.0.0.1';
+    let ip = (forwardedFor ? forwardedFor.split(',')[0].trim() : realIp) || '';
 
-    // In local development, show a realistic visitor IP for demonstration
-    if (ip === '::1' || ip === '127.0.0.1') {
-      ip = '196.188.12.84'; // Addis Ababa sample
+    // Ignore localhost development visits so dev testing does not pollute MongoDB
+    if (!ip || ip === '::1' || ip === '127.0.0.1' || ip === 'localhost') {
+      return NextResponse.json({ success: true, ignored: true, reason: 'localhost_dev' });
     }
 
     const countryCode =
       req.headers.get('x-vercel-ip-country') ||
       req.headers.get('cf-ipcountry') ||
       body.countryCode ||
-      'ET';
+      '';
 
     const country =
-      COUNTRY_MAP[countryCode] ||
+      (countryCode && COUNTRY_MAP[countryCode]) ||
       req.headers.get('x-vercel-ip-country-region') ||
       body.country ||
-      'Ethiopia';
+      (countryCode ? countryCode : 'Unknown');
 
     const city =
       req.headers.get('x-vercel-ip-city') ||
       body.city ||
-      (countryCode === 'ET' ? 'Addis Ababa' : 'Global Visitor');
+      '';
 
     const ua = req.headers.get('user-agent') || '';
     const device = parseDevice(ua);
