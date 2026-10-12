@@ -7,8 +7,13 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ authenticated: false }, { status: 401 });
   }
 
+  const forwardedFor = req.headers.get('x-forwarded-for');
+  const realIp = req.headers.get('x-real-ip');
+  const clientIp = (forwardedFor ? forwardedFor.split(',')[0].trim() : realIp) || '127.0.0.1';
+
   return NextResponse.json({
     authenticated: true,
     email: ADMIN_CREDENTIALS.email,
+    clientIp,
   });
 }

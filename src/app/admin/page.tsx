@@ -77,8 +77,9 @@ export default function AdminPage() {
   const [sendingReply, setSendingReply] = useState(false);
   const [replyFeedback, setReplyFeedback] = useState<{ id: string; text: string } | null>(null);
 
-  // Device Exclusion State (Only excluded if explicitly toggled)
+  // Device Exclusion & Current IP State
   const [isDeviceExcluded, setIsDeviceExcluded] = useState<boolean>(false);
+  const [currentDeviceIp, setCurrentDeviceIp] = useState<string>('');
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -183,7 +184,11 @@ export default function AdminPage() {
     try {
       const res = await fetch('/api/admin/me');
       if (res.ok) {
+        const meData = await res.json();
         setAuthenticated(true);
+        if (meData.clientIp && meData.clientIp !== '127.0.0.1' && meData.clientIp !== '::1') {
+          setCurrentDeviceIp(meData.clientIp);
+        }
       } else {
         setAuthenticated(false);
       }
@@ -207,6 +212,19 @@ export default function AdminPage() {
       if (anaRes.ok) {
         const anaJson = await anaRes.json();
         setAnalytics(anaJson.summary || null);
+        if (anaJson.clientIp && anaJson.clientIp !== '127.0.0.1' && anaJson.clientIp !== '::1') {
+          setCurrentDeviceIp(anaJson.clientIp);
+        } else {
+          // If on local dev/network, fetch public IP so user sees their actual device IP
+          fetch('https://api.ipify.org?format=json')
+            .then((r) => r.json())
+            .then((data) => {
+              if (data?.ip) setCurrentDeviceIp(data.ip);
+            })
+            .catch(() => {
+              setCurrentDeviceIp(anaJson.clientIp || '127.0.0.1');
+            });
+        }
       }
     } catch (err) {
       console.error('Failed to load cockpit data:', err);
@@ -607,6 +625,20 @@ export default function AdminPage() {
           </div>
 
           <div className={styles.headerActions}>
+            <div
+              className={styles.deviceIpBadge}
+              title="Your current device public IP"
+            >
+              <span
+                className={styles.deviceIpDot}
+                style={{ background: currentDeviceIp ? '#10b981' : '#71717a' }}
+              />
+              <span>IP:</span>
+              <strong style={{ color: '#ffffff' }}>
+                {currentDeviceIp || 'Detecting...'}
+              </strong>
+            </div>
+
             <button
               onClick={async () => {
                 const current = localStorage.getItem('andualem_ignore_analytics') === '1';
@@ -624,6 +656,9 @@ export default function AdminPage() {
                       body: JSON.stringify({ action: 'exclude_current_device' }),
                     });
                     const data = await res.json();
+                    if (data.excludedIp) {
+                      setCurrentDeviceIp(data.excludedIp);
+                    }
                     if (data.summary) {
                       setAnalytics(data.summary);
                     }
