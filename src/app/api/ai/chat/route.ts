@@ -24,7 +24,12 @@ KEY PROJECTS & LIVE WEBSITES:
    - Website: https://cvmaker.pro.et
    - Stack: React, Node.js, Express, PDF Pipelines, CSS.
    - Features: Multi-document store management, instant PDF previewing, combined application bundle compilation.
-4. Quizly AI:
+4. Gebeta Verify — Receipt Verify Ethiopia:
+   - APK Download: https://drive.google.com/file/d/1FqClFOtEXauuPNOApPI8SU6Dg9pX5u3f/view?usp=sharing
+   - GitHub: https://github.com/Andi-gech/SenayVerify
+   - Stack: React Native, Android, Expo, Fintech, On-device OCR / QR decoding.
+   - Features: Standalone Android mobile app for verifying Ethiopian bank and mobile money payment receipts (Telebirr, CBE, Awash, Bank of Abyssinia, etc.) directly against issuing rails with zero backend dependency.
+5. Quizly AI:
    - Mobile app using LLMs to dynamically generate tailored multiple-choice and short-answer tests from PDF and PowerPoint documents.
    - Stack: React Native, Node.js, AI/LLM, MongoDB, Express.
 5. Senay Movies:
@@ -71,8 +76,9 @@ function getIntelligentFallback(query: string): string {
       "1. **CaféOS** ([cafeos.pro.et](https://cafeos.pro.et)): Full hospitality SaaS with POS speed till, kitchen display, table management, and live sales telemetry (React, Node.js, MongoDB).\n" +
       "2. **Bishoftu Hub** ([bishoftuhub.pro.et](https://bishoftuhub.pro.et)): Resorts, real estate, and commerce marketplace in Ethiopia (Next.js, React, MongoDB).\n" +
       "3. **CV Studio** ([cvmaker.pro.et](https://cvmaker.pro.et)): Resume and PDF bundle compiler.\n" +
-      "4. **Quizly AI**: AI-powered mobile app creating tests from PDF/PPT docs (React Native, LLMs).\n" +
-      "5. **Senay Movies**: Mood-based film discovery powered by Gemini AI.\n\n" +
+      "4. **Gebeta Verify**: Standalone mobile app for on-device verification of Ethiopian bank & mobile money receipts.\n" +
+      "5. **Quizly AI**: AI-powered mobile app creating tests from PDF/PPT docs (React Native, LLMs).\n" +
+      "6. **Senay Movies**: Mood-based film discovery powered by Gemini AI.\n\n" +
       "Would you like more technical details on any of these?"
     );
   }

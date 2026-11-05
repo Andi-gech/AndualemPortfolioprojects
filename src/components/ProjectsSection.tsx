@@ -22,7 +22,11 @@ export default function ProjectsSection() {
 
         <div className={styles.projectsList}>
           {PORTFOLIO.projects.map((project) => {
-            const liveUri = project.websiteUrl || project.link;
+            const liveUri = project.downloadUrl || project.websiteUrl || project.link;
+            const isDownload = Boolean(
+              project.downloadUrl ||
+              (liveUri && (liveUri.includes('drive.google.com') || liveUri.endsWith('.apk') || liveUri.includes('download')))
+            );
             return (
               <article key={project.id} className={styles.projectItem}>
                 {project.image && (
@@ -33,7 +37,7 @@ export default function ProjectsSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className={styles.imageContainer}
-                        title={`Visit ${project.title}`}
+                        title={isDownload ? `Download ${project.title}` : `Visit ${project.title}`}
                       >
                         <Image
                           src={project.image}
@@ -95,7 +99,7 @@ export default function ProjectsSection() {
                           rel="noopener noreferrer"
                           className={styles.websiteBtn}
                         >
-                          Visit Website ↗
+                          {isDownload ? 'Download App ↗' : 'Visit Website ↗'}
                         </a>
                       )}
                       {project.githubUrl && (

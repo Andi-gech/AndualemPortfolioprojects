@@ -7,6 +7,7 @@ export interface Project {
   image?: string;
   websiteUrl?: string;
   link?: string;
+  downloadUrl?: string;
   githubUrl?: string;
 }
 
@@ -61,6 +62,17 @@ export const PORTFOLIO = {
       tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Localization"],
       websiteUrl: "https://ethionetagency.com/",
       githubUrl: "https://github.com/andi-gech"
+    },
+    {
+      id: "gebeta-verify",
+      title: "Gebeta Verify — Receipt Verify Ethiopia",
+      summary: "Standalone React Native Android app for real-time verification of Ethiopian bank & mobile money receipts directly against issuing rails with zero backend dependency.",
+      details: "Performs on-device OCR and QR processing, queries banking provider rails (Telebirr, CBE, Awash, Bank of Abyssinia, etc.) directly from the phone, compares reference numbers and settlement amounts, and protects businesses from payment fraud.",
+      image: "/GebetaVerify Darkmode.webp",
+      tags: ["React Native", "Android", "Expo", "Fintech", "Receipt Verification"],
+      websiteUrl: "https://drive.google.com/file/d/1FqClFOtEXauuPNOApPI8SU6Dg9pX5u3f/view?usp=sharing",
+      downloadUrl: "https://drive.google.com/file/d/1FqClFOtEXauuPNOApPI8SU6Dg9pX5u3f/view?usp=sharing",
+      githubUrl: "https://github.com/Andi-gech/SenayVerify"
     },
     {
       id: "quizly-ai",

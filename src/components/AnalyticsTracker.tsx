@@ -58,6 +58,7 @@ export default function AnalyticsTracker() {
       if (href.includes('cafeos')) key = 'cafeos.pro.et';
       else if (href.includes('bishoftuhub') || href.includes('bishoftu-hub')) key = 'bishoftuhub.pro.et';
       else if (href.includes('cvmaker') || href.includes('cv-maker')) key = 'cvmaker.pro.et';
+      else if (href.includes('gebeta') || href.includes('1FqClFOtEXauuPNOApPI8SU6Dg9pX5u3f') || href.includes('SenayVerify')) key = 'gebeta_verify_app';
       else if (href.includes('github.com')) key = 'github_profile';
       else if (href.startsWith('mailto:')) key = 'email_direct';
       else if (href.startsWith('tel:')) key = 'phone_direct';
