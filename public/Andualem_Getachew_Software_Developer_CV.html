@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Andualem Getachew — Full-Stack Software Engineer & Mobile Developer CV">
+    <title>Andualem Getachew | Full-Stack Software Developer CV</title>
+    <style>
+        :root {
+            --forest: #123b31;
+            --forest-2: #1b5346;
+            --sage: #e8f0eb;
+            --gold: #c49a55;
+            --gold-light: #f5eedf;
+            --ink: #1a2723;
+            --muted: #5e6d66;
+            --line: #d8e3dc;
+            --paper: #ffffff;
+            --canvas: #e9eeea;
+            --tag-bg: #edf3ef;
+            --tag-text: #1b5346;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: var(--canvas);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .toolbar {
+            width: min(1060px, calc(100% - 36px));
+            margin: 22px auto 14px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .toolbar button {
+            border: 1px solid var(--forest);
+            border-radius: 7px;
+            background: var(--forest);
+            color: white;
+            padding: 11px 18px;
+            font: 600 13px inherit;
+            cursor: pointer;
+            transition: .2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .toolbar button:hover {
+            background: var(--forest-2);
+            transform: translateY(-1px);
+        }
+
+        .sheet {
+            width: min(1060px, calc(100% - 36px));
+            margin: 0 auto 36px;
+            background: var(--paper);
+            box-shadow: 0 24px 70px rgba(18, 59, 49, .14);
+            display: grid;
+            grid-template-columns: 315px minmax(0, 1fr);
+            min-height: 1120px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        aside {
+            background: var(--forest);
+            color: #f7faf7;
+            padding: 40px 28px 36px;
+            position: relative;
+        }
+
+        aside:before {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(255, 255, 255, .09);
+            border-radius: 50%;
+            top: -115px;
+            right: -110px;
+            pointer-events: none;
+        }
+
+        aside:after {
+            content: "";
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 1px solid rgba(196, 154, 85, .35);
+            border-radius: 50%;
+            top: -80px;
+            right: -75px;
+            pointer-events: none;
+        }
+
+        main {
+            padding: 44px 44px 38px;
+            min-width: 0;
+        }
+
+        .monogram {
+            width: 68px;
+            height: 68px;
+            border: 1px solid rgba(255, 255, 255, .32);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: #fff;
+            font-family: Georgia, serif;
+            font-size: 24px;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .side-heading {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 24px 0 11px;
+            color: #e5c58f;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .side-heading:first-of-type {
+            margin-top: 10px;
+        }
+
+        .side-heading:after {
+            content: "";
+            height: 1px;
+            background: rgba(255, 255, 255, .2);
+            flex: 1;
+        }
+
+        .contact {
+            display: grid;
+            gap: 10px;
+            font-size: 11px;
+            color: #e5eee8;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 9px;
+            align-items: flex-start;
+        }
+
+        .contact-symbol {
+            color: #e5c58f;
+            width: 16px;
+            flex: none;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .contact a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .contact a:hover {
+            text-decoration: underline;
+            color: #fff;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .skill {
+            font-size: 10px;
+            line-height: 1.3;
+            color: #f0f5f1;
+            border: 1px solid rgba(255, 255, 255, .19);
+            background: rgba(255, 255, 255, .08);
+            border-radius: 4px;
+            padding: 5px 7px;
+            font-weight: 500;
+        }
+
+        .skill.featured {
+            border-color: rgba(196, 154, 85, .55);
+            background: rgba(196, 154, 85, .15);
+            color: #f9eed7;
+        }
+
+        .side-copy {
+            font-size: 11px;
+            line-height: 1.65;
+            color: #d8e4dc;
+            margin: 0;
+        }
+
+        .side-copy strong {
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .award-box {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(196, 154, 85, .3);
+            border-radius: 6px;
+            padding: 9px 11px;
+            margin-bottom: 8px;
+        }
+
+        .award-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #f9eed7;
+            margin-bottom: 3px;
+        }
+
+        .award-desc {
+            font-size: 10px;
+            color: #d2ded7;
+            line-height: 1.45;
+        }
+
+        .top-header {
+            grid-column: 1/-1;
+            background: #f6f9f7;
+            padding: 34px 44px 28px;
+            border-bottom: 1px solid var(--line);
+            position: relative;
+        }
+
+        .top-header:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 7px;
+            height: 100%;
+            background: var(--gold);
+        }
+
+        .name {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 40px;
+            line-height: 1.05;
+            letter-spacing: -1.2px;
+            color: var(--forest);
+            margin: 0 0 10px;
+            font-weight: 700;
+        }
+
+        .role {
+            font-size: 11px;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            color: var(--forest-2);
+            font-weight: 800;
+            margin: 0 0 16px;
+        }
+
+        .intro {
+            font-size: 12px;
+            line-height: 1.75;
+            color: #4b5a53;
+            margin: 0;
+            max-width: 780px;
+        }
+
+        .header-rule {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 18px 0 0;
+        }
+
+        .header-rule span:first-child {
+            height: 3px;
+            width: 48px;
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        .header-rule span:last-child {
+            height: 1px;
+            background: var(--line);
+            flex: 1;
+        }
+
+        .section {
+            margin-top: 26px;
+        }
+
+        .section:first-child {
+            margin-top: 0;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 16px;
+            font-size: 10.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--forest);
+            font-weight: 850;
+        }
+
+        .section-title:before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: var(--gold);
+            transform: rotate(45deg);
+            flex: none;
+        }
+
+        .section-title:after {
+            content: "";
+            height: 1px;
+            background: var(--line);
+            flex: 1;
+        }
+
+        .entry {
+            position: relative;
+            padding: 0 0 1px 16px;
+            border-left: 1.5px solid #cbd8d0;
+            margin: 0 0 18px;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .entry:before {
+            content: "";
+            position: absolute;
+            left: -4.5px;
+            top: 5px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            box-shadow: 0 0 0 3px #f3f0e8;
+        }
+
+        .entry-head {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            align-items: baseline;
+            margin-bottom: 2px;
+            flex-wrap: wrap;
+        }
+
+        .entry h3 {
+            font-size: 13px;
+            line-height: 1.4;
+            margin: 0;
+            color: #1e312a;
+            font-weight: 800;
+        }
+
+        .entry h3 a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .entry h3 a:hover {
+            color: var(--forest-2);
+            text-decoration: underline;
+        }
+
+        .ext-icon {
+            font-size: 11px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .date {
+            font-size: 10px;
+            color: var(--muted);
+            white-space: nowrap;
+            font-weight: 650;
+        }
+
+        .org {
+            font-size: 10.5px;
+            color: var(--forest-2);
+            font-weight: 750;
+            margin: 2px 0 6px;
+            letter-spacing: .2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .org-badge {
+            font-size: 9.5px;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 4px 0 6px;
+        }
+
+        .p-tag {
+            font-size: 9.5px;
+            color: var(--forest-2);
+            background: var(--sage);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        ul {
+            padding-left: 15px;
+            margin: 6px 0 0;
+        }
+
+        li {
+            font-size: 11.2px;
+            line-height: 1.6;
+            color: #4f5f56;
+            padding-left: 2px;
+            margin: 0 0 4px;
+        }
+
+        li strong {
+            color: #20352c;
+        }
+
+        .edu {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px;
+            align-items: start;
+            padding: 0 0 11px;
+            margin-bottom: 11px;
+            border-bottom: 1px solid var(--line);
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .edu:last-child {
+            border: 0;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .edu h3 {
+            font-size: 12px;
+            margin: 0 0 2px;
+            color: #1e312a;
+            font-weight: 750;
+        }
+
+        .edu p {
+            font-size: 10.5px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        .grade {
+            font-size: 9.5px;
+            background: var(--sage);
+            color: var(--forest);
+            font-weight: 800;
+            padding: 4px 8px;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+
+        .note {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 18px;
+            padding-top: 10px;
+            border-top: 1px solid var(--line);
+        }
+
+        @media(max-width:760px) {
+            .sheet {
+                grid-template-columns: 1fr;
+                width: min(100% - 22px, 620px);
+                border-radius: 7px;
+            }
+
+            .top-header {
+                padding: 28px 22px 22px;
+            }
+
+            aside {
+                padding: 28px 22px 24px;
+            }
+
+            main {
+                padding: 30px 22px;
+            }
+
+            .name {
+                font-size: 34px;
+            }
+
+            .toolbar {
+                width: calc(100% - 22px);
+                margin-top: 12px;
+            }
+
+            .entry-head {
+                display: block;
+            }
+
+            .date {
+                display: block;
+                margin-top: 2px;
+            }
+        }
+
+        @media print {
+            @page {
+                size: A4;
+                margin: 0;
+            }
+
+            html,
+            body {
+                background: #fff;
+                margin: 0;
+            }
+
+            .toolbar {
+                display: none;
+            }
+
+            .sheet {
+                width: 210mm;
+                min-height: 297mm;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+                grid-template-columns: 68mm 1fr;
+                overflow: visible;
+            }
+
+            aside {
+                padding: 10mm 7mm 8mm;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            main {
+                padding: 10mm 11mm 8mm;
+            }
+
+            .name {
+                font-size: 30px;
+            }
+
+            .intro {
+                font-size: 9.8px;
+                line-height: 1.55;
+            }
+
+            .section {
+                margin-top: 16px;
+            }
+
+            .section-title {
+                margin-bottom: 11px;
+                font-size: 9.5px;
+            }
+
+            .entry {
+                margin-bottom: 12px;
+                padding-left: 12px;
+            }
+
+            li {
+                font-size: 9.2px;
+                line-height: 1.45;
+                margin-bottom: 2px;
+            }
+
+            .entry h3 {
+                font-size: 10.5px;
+            }
+
+            .org {
+                font-size: 8.8px;
+                margin: 1px 0 4px;
+            }
+
+            .date {
+                font-size: 8.5px;
+            }
+
+            .project-tags {
+                margin: 2px 0 4px;
+            }
+
+            .p-tag {
+                font-size: 8px;
+                padding: 1px 4px;
+            }
+
+            .side-heading {
+                margin-top: 16px;
+                font-size: 9px;
+            }
+
+            .contact {
+                font-size: 8.5px;
+                gap: 7px;
+            }
+
+            .skill {
+                font-size: 7.8px;
+                padding: 3px 5px;
+            }
+
+            .side-copy {
+                font-size: 8.5px;
+                line-height: 1.5;
+            }
+
+            .award-box {
+                padding: 6px 8px;
+                margin-bottom: 6px;
+            }
+
+            .award-title {
+                font-size: 9px;
+            }
+
+            .award-desc {
+                font-size: 8px;
+            }
+
+            .edu h3 {
+                font-size: 9.5px;
+            }
+
+            .edu p {
+                font-size: 8.5px;
+            }
+
+            .grade {
+                font-size: 8px;
+                padding: 3px 6px;
+            }
+
+            .note {
+                font-size: 8.5px;
+                margin-top: 12px;
+                padding-top: 8px;
+            }
+
+            a {
+                color: inherit;
+                text-decoration: none !important;
+            }
+
+            * {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="toolbar"><button onclick="window.print()">Print / Save as PDF</button></div>
+    <div class="sheet">
+        <header class="top-header">
+            <h1 class="name">Andualem Getachew</h1>
+            <p class="role">Full-Stack Software Engineer &nbsp;/&nbsp; Mobile Developer (React Native)</p>
+            <p class="intro">Results-driven Full-Stack Software Engineer with a BSc in Computer Science and Engineering (Defence University) and an ALX Software Engineering distinction. Experienced in architecting, engineering, and deploying production web, mobile, and SaaS applications with TypeScript, React, Next.js, Node.js, Express, React Native, and MongoDB. Proven track record of shipping end-to-end commercial solutions — including hospitality POS operating systems, standalone banking verification mobile apps, and high-throughput commerce marketplaces.</p>
+            <div class="header-rule"><span></span><span></span></div>
+        </header>
+
+        <aside>
+            <div class="monogram">AG</div>
+
+            <div class="side-heading">Contact</div>
+            <div class="contact">
+                <div class="contact-item"><span class="contact-symbol">T</span><span>+251932305538</span></div>
+                <div class="contact-item"><span class="contact-symbol">E</span><span>andualemgetachewg@gmail.com</span></div>
+                <div class="contact-item"><span class="contact-symbol">L</span><span>Addis Ababa, Ethiopia</span></div>
+                <div class="contact-item"><span class="contact-symbol">W</span><a href="https://andualemgetachew.pro.et" target="_blank">andualemgetachew.pro.et</a></div>
+                <div class="contact-item"><span class="contact-symbol">gh</span><a href="https://github.com/andi-gech" target="_blank">github.com/andi-gech</a></div>
+                <div class="contact-item"><span class="contact-symbol">in</span><a href="https://linkedin.com/in/andualem-getachew-230a5520" target="_blank">LinkedIn Profile</a></div>
+            </div>
+
+            <div class="side-heading">Frontend & Mobile</div>
+            <div class="skill-list">
+                <span class="skill featured">React</span>
+                <span class="skill featured">Next.js</span>
+                <span class="skill featured">React Native</span>
+                <span class="skill featured">TypeScript</span>
+                <span class="skill">JavaScript (ES6+)</span>
+                <span class="skill">Expo</span>
+                <span class="skill">Tailwind CSS</span>
+                <span class="skill">HTML5 / Modern CSS</span>
+            </div>
+
+            <div class="side-heading">Backend & Cloud</div>
+            <div class="skill-list">
+                <span class="skill featured">Node.js</span>
+                <span class="skill featured">Express</span>
+                <span class="skill featured">MongoDB</span>
+                <span class="skill">Fastify</span>
+                <span class="skill">RESTful APIs</span>
+                <span class="skill">Google Cloud (GCP)</span>
+                <span class="skill">Git / GitHub</span>
+                <span class="skill">Docker</span>
+                <span class="skill">In-memory Caching</span>
+            </div>
+
+            <div class="side-heading">Engineering Focus</div>
+            <div class="skill-list">
+                <span class="skill">Full-Stack Systems</span>
+                <span class="skill">Mobile Apps (Android)</span>
+                <span class="skill">Hospitality SaaS & POS</span>
+                <span class="skill">Banking Payment Rails</span>
+                <span class="skill">On-Device OCR & QR</span>
+                <span class="skill">AI/LLM Integration</span>
+                <span class="skill">PDF Pipelines</span>
+            </div>
+
+            <div class="side-heading">Honours & Awards</div>
+            <div class="award-box">
+                <div class="award-title">3rd Place — Hospitality Hackathon</div>
+                <div class="award-desc">ALX Africa & Kuriftu Hotel & Spa (2024/2025). Developed rapid hospitality software under pressure.</div>
+            </div>
+            <div class="award-box">
+                <div class="award-title">Top Exit Exam Performance</div>
+                <div class="award-desc">Recognized by Ethiopian Defence University for 80% score in Computer Science & Engineering.</div>
+            </div>
+
+            <div class="side-heading">Spoken Languages</div>
+            <p class="side-copy"><strong>English</strong> — Professional / Advanced<br><strong>Amharic</strong> — Native</p>
+        </aside>
+
+        <main>
+            <section class="section">
+                <h2 class="section-title">Featured Software Engineering Projects</h2>
+
+                <!-- CafeOS -->
+                <div class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://cafeos.pro.et" target="_blank">CaféOS — Café & Restaurant Operating System</a> <span class="ext-icon">↗</span></h3>
+                        <span class="date">Live: cafeos.pro.et</span>
+                    </div>
+                    <div class="org">
+                        <span>Lead Architect & Developer</span>
+                        <span class="org-badge">Production SaaS</span>
+                    </div>
+                    <div class="project-tags">
+                        <span class="p-tag">React</span>
+                        <span class="p-tag">Node.js</span>
+                        <span class="p-tag">Express</span>
+                        <span class="p-tag">MongoDB</span>
+                        <span class="p-tag">POS Systems</span>
+                        <span class="p-tag">Hospitality Telemetry</span>
+                    </div>
+                    <ul>
+                        <li>Architected an end-to-end hospitality SaaS system featuring an executive cockpit, POS speed till, Kitchen Display System (KDS), table/room management, and cash control.</li>
+                        <li>Built live sales telemetry, shift Z-reports, inventory controls, and dynamic QR menu previews to streamline floor operations.</li>
+                        <li>Implemented low-latency client-server state synchronization for rapid order fulfillment during peak hospitality traffic.</li>
+                    </ul>
+                </div>
+
+                <!-- Gebeta Verify -->
+                <div class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://github.com/Andi-gech/SenayVerify" target="_blank">Gebeta Verify — Receipt Verify Ethiopia</a> <span class="ext-icon">↗</span></h3>
+                        <span class="date">Mobile App (APK)</span>
+                    </div>
+                    <div class="org">
+                        <span>Mobile & Systems Developer</span>
+                        <span class="org-badge">Standalone Android App</span>
+                    </div>
+                    <div class="project-tags">
+                        <span class="p-tag">React Native</span>
+                        <span class="p-tag">Android</span>
+                        <span class="p-tag">Expo</span>
+                        <span class="p-tag">On-Device OCR</span>
+                        <span class="p-tag">Fintech / Payment Rails</span>
+                    </div>
+                    <ul>
+                        <li>Engineered a 100% serverless, standalone React Native Android application for authenticating Ethiopian bank and mobile money receipts directly against issuing banking rails with zero backend reliance.</li>
+                        <li>Integrated on-device QR scanning (live camera detection), photo OCR text extraction, and direct query endpoints for Telebirr, Commercial Bank of Ethiopia (CBE), Awash Bank, Bank of Abyssinia (BOA), and M-Pesa.</li>
+                        <li>Built an automated Base-36 transaction decoder and strict receiver name verification gate to detect counterfeit receipts and prevent merchant fraud.</li>
+                    </ul>
+                </div>
+
+                <!-- EthioNet -->
+                <div class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://ethionetagency.com/" target="_blank">EthioNet Translation & Digital Services</a> <span class="ext-icon">↗</span></h3>
+                        <span class="date">Live: ethionetagency.com</span>
+                    </div>
+                    <div class="org">
+                        <span>Full-Stack Web Developer</span>
+                        <span class="org-badge">Agency Platform</span>
+                    </div>
+                    <div class="project-tags">
+                        <span class="p-tag">Next.js</span>
+                        <span class="p-tag">React</span>
+                        <span class="p-tag">TypeScript</span>
+                        <span class="p-tag">Tailwind CSS</span>
+                        <span class="p-tag">Localization</span>
+                    </div>
+                    <ul>
+                        <li>Developed a responsive digital portal and client management system with multi-language localization workflows (Amharic, Afaan Oromoo, Tigrinya).</li>
+                        <li>Created automated translation quote calculators, client request management, order tracking, and scalable Next.js server components.</li>
+                    </ul>
+                </div>
+
+                <!-- Bishoftu Hub -->
+                <div class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://bishoftuhub.pro.et" target="_blank">Bishoftu Hub — Commerce & Hospitality Marketplace</a> <span class="ext-icon">↗</span></h3>
+                        <span class="date">Live: bishoftuhub.pro.et</span>
+                    </div>
+                    <div class="org">
+                        <span>Full-Stack Developer</span>
+                        <span class="org-badge">Marketplace Platform</span>
+                    </div>
+                    <div class="project-tags">
+                        <span class="p-tag">Next.js</span>
+                        <span class="p-tag">React</span>
+                        <span class="p-tag">Node.js</span>
+                        <span class="p-tag">MongoDB</span>
+                        <span class="p-tag">Cloudinary CDN</span>
+                    </div>
+                    <ul>
+                        <li>Built a regional digital marketplace enabling users to discover and book real estate, vehicle rentals, tech devices, and resort stays across Bishoftu.</li>
+                        <li>Implemented department-level categorization, verified merchant listings with live pricing in ETB, and automated media optimization via Cloudinary.</li>
+                    </ul>
+                </div>
+
+                <!-- CV Studio -->
+                <div class="entry">
+                    <div class="entry-head">
+                        <h3><a href="https://cvmaker.pro.et" target="_blank">CV Studio (AndiCV / CV Maker)</a> <span class="ext-icon">↗</span></h3>
+                        <span class="date">Live: cvmaker.pro.et</span>
+                    </div>
+                    <div class="org">
+                        <span>Full-Stack Developer</span>
+                        <span class="org-badge">Web Application</span>
+                    </div>
+                    <div class="project-tags">
+                        <span class="p-tag">React</span>
+                        <span class="p-tag">Node.js</span>
+                        <span class="p-tag">Express</span>
+                        <span class="p-tag">PDF Pipelines</span>
+                        <span class="p-tag">CSS Architecture</span>
+                    </div>
+                    <ul>
+                        <li>Developed a resume management platform allowing candidates to customize layouts, reorder sections, preview changes live, and compile unified PDF application bundles.</li>
+                    </ul>
+                </div>
+
+                <!-- Quizly & Senay Movies -->
+                <div class="entry">
+                    <div class="entry-head">
+                        <h3>Quizly AI & Senay Movies</h3>
+                        <span class="date">AI & Discovery Apps</span>
+                    </div>
+                    <div class="org">
+                        <span>AI & Mobile Engineer</span>
+                    </div>
+                    <div class="project-tags">
+                        <span class="p-tag">React Native</span>
+                        <span class="p-tag">Google Gemini AI</span>
+                        <span class="p-tag">LLMs</span>
+                        <span class="p-tag">Node.js</span>
+                    </div>
+                    <ul>
+                        <li><strong>Quizly AI:</strong> Mobile app leveraging LLMs to ingest PDF/PPT course materials and automatically generate personalized multiple-choice tests for students and educators.</li>
+                        <li><strong>Senay Movies:</strong> Film discovery platform integrating Google Gemini AI for mood-based, conversational natural language search.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Professional Experience</h2>
+
+                <div class="entry">
+                    <div class="entry-head">
+                        <h3>Freelance Full-Stack & Mobile Developer</h3>
+                        <span class="date">2023 — Present</span>
+                    </div>
+                    <p class="org">Independent · Addis Ababa, Ethiopia</p>
+                    <ul>
+                        <li>Deliver robust web and mobile applications for international and regional clients, managing architecture, coding, testing, and deployment.</li>
+                        <li>Design scalable backend architectures with Node.js, Express, and MongoDB; implement authentication, caching, and SSRF-hardened API gateways.</li>
+                        <li>Translate business operations into intuitive, performant user interfaces built with React, Next.js, and React Native.</li>
+                    </ul>
+                </div>
+
+                <div class="entry">
+                    <div class="entry-head">
+                        <h3>Google Cloud Volunteer Technical Mentor</h3>
+                        <span class="date">12/2024 — Present</span>
+                    </div>
+                    <p class="org">ALX Ethiopia · Addis Ababa, Ethiopia</p>
+                    <ul>
+                        <li>Mentor software engineering and cloud learners across GCP infrastructure, virtual machines, IAM policies, and cloud deployments.</li>
+                        <li>Conduct technical walkthroughs, clarify distributed systems concepts, and guide students through hands-on cloud labs and assessments.</li>
+                    </ul>
+                </div>
+
+                <div class="entry">
+                    <div class="entry-head">
+                        <h3>Co-founder & Technical Lead</h3>
+                        <span class="date">2023 — 2024</span>
+                    </div>
+                    <p class="org">SenayCreative · Ethiopia</p>
+                    <ul>
+                        <li>Spearheaded software architecture and technical planning for collaborative student development projects.</li>
+                        <li>Mentored junior developers in JavaScript fundamentals, Git workflows, and API consumption best practices.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-title">Education & Credentials</h2>
+                <div class="edu">
+                    <div>
+                        <h3>Bachelor of Science (BSc) in Computer Science and Engineering</h3>
+                        <p>Defence University, College of Engineering · Bishoftu, Ethiopia (2019 — 2023)</p>
+                    </div>
+                    <span class="grade">CGPA 3.55 / 4.00</span>
+                </div>
+                <div class="edu">
+                    <div>
+                        <h3>Software Engineering Program (Full-Stack Specialization)</h3>
+                        <p>African Leadership Experience (ALX Africa) · (07/2024 — 03/2025)</p>
+                    </div>
+                    <span class="grade">With Distinction</span>
+                </div>
+                <div class="edu">
+                    <div>
+                        <h3>Nanodegree in Android Developer Fundamentals</h3>
+                        <p>Udacity · (06/2024 — 09/2024)</p>
+                    </div>
+                    <span class="grade">Certified</span>
+                </div>
+                <div class="edu">
+                    <div>
+                        <h3>Nanodegree in Data Analysis Fundamentals</h3>
+                        <p>Udacity · (07/2024 — 08/2024)</p>
+                    </div>
+                    <span class="grade">Certified</span>
+                </div>
+            </section>
+
+            <p class="note">Portfolio, source code, and live deployments available at <a href="https://andualemgetachew.pro.et" target="_blank" style="color:var(--forest-2);font-weight:600;">andualemgetachew.pro.et</a> · References available upon request.</p>
+        </main>
+    </div>
+</body>
+
+</html>
