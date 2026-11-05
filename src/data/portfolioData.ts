@@ -68,7 +68,7 @@ export const PORTFOLIO = {
       title: "Gebeta Verify — Receipt Verify Ethiopia",
       summary: "Standalone React Native Android app for real-time verification of Ethiopian bank & mobile money receipts directly against issuing rails with zero backend dependency.",
       details: "Performs on-device OCR and QR processing, queries banking provider rails (Telebirr, CBE, Awash, Bank of Abyssinia, etc.) directly from the phone, compares reference numbers and settlement amounts, and protects businesses from payment fraud.",
-      image: "/GebetaVerify Darkmode.webp",
+      image: "/gebetaverify.webp",
       tags: ["React Native", "Android", "Expo", "Fintech", "Receipt Verification"],
       websiteUrl: "https://drive.google.com/file/d/1FqClFOtEXauuPNOApPI8SU6Dg9pX5u3f/view?usp=sharing",
       downloadUrl: "https://drive.google.com/file/d/1FqClFOtEXauuPNOApPI8SU6Dg9pX5u3f/view?usp=sharing",
